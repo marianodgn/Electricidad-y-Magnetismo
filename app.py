@@ -89,7 +89,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
     st.markdown(
         """
         Análisis interactivo de ingreso y salida de espiras cuadradas en un campo magnético.
-        La simulación permite visualizar la Ley de Faraday, la Ley de Lenz y la Fuerza de Lorentz en tiempo real.
+        Utilice las pestañas inferiores para explorar la simulación, repasar la teoría o seguir la resolución guiada paso a paso.
         """
     )
 
@@ -125,7 +125,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
 
         /* Pestañas */
         .tab-container { width: 100%; max-width: 1250px; margin-bottom: 20px; }
-        .tabs { display: flex; gap: 5px; border-bottom: 2px solid var(--secondary); }
+        .tabs { display: flex; gap: 5px; border-bottom: 2px solid var(--secondary); flex-wrap: wrap; }
         .tab-btn {
             background-color: #e1e8ed; color: var(--text-color);
             border: none; padding: 12px 24px; font-size: 16px; font-weight: bold;
@@ -168,9 +168,11 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
         .btn-row { display: flex; gap: 10px; margin-top: 10px; }
         button.action-btn {
             background-color: var(--secondary); color: white; border: none;
-            padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1;
+            padding: 10px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1;
+            font-size: 0.95em; transition: background-color 0.2s;
         }
-        button.action-btn:hover { background-color: var(--primary); }
+        button.action-btn:hover:not(:disabled) { background-color: var(--primary); }
+        button.action-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; }
         button#btnReset { background-color: #95a5a6; }
         button#btnReset:hover { background-color: #7f8c8d; }
 
@@ -180,7 +182,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             background-color: var(--primary); text-align: center;
         }
 
-        /* Bloque matemático mejorado con alto contraste y negritas destacadas */
+        /* Bloque matemático */
         .math-block {
             background: #1a252c; 
             color: #ecf0f1;
@@ -192,17 +194,107 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             line-height: 1.7;
         }
 
-        .math-block b {
-            color: #66fcf1;
-        }
-
+        .math-block b { color: #66fcf1; }
         .highlight { font-weight: bold; color: #ff4757; }
         .force-highlight { font-weight: bold; color: #2ed573; }
 
-        /* Estilos Teoría */
+        /* Estilos Teoría y Resolución Paso a Paso */
         .theory-content { background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; line-height: 1.6; font-size: 1.05em; }
         .theory-content h3 { color: var(--secondary); border-bottom: 1px solid #eee; padding-bottom: 5px; }
         .theory-content ul { padding-left: 20px; }
+
+        /* Stepper UI */
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .step-dots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e1e8ed;
+            color: #333;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+        .step-dot:hover { background: #d0d7de; }
+        .step-dot.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        .step-dot.completed {
+            background: #d4efdf;
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .formula-box {
+            background: #1a252c;
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin: 15px 0;
+            border-left: 5px solid #66fcf1;
+        }
+        .formula-box span.var { color: #66fcf1; font-weight: bold; }
+        .formula-box span.res { color: #2ed573; font-weight: bold; font-size: 1.1em; }
+        .formula-box span.warn { color: #f1c40f; font-weight: bold; }
+
+        .pedagogical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .tip-box {
+            background: #fef9e7;
+            border-left: 5px solid #f1c40f;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .tip-box h4 { margin: 0 0 8px 0; color: #b7950b; display: flex; align-items: center; gap: 6px; }
+
+        .reminder-box {
+            background: #ebf5fb;
+            border-left: 5px solid #2980b9;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .reminder-box h4 { margin: 0 0 8px 0; color: #1a5276; display: flex; align-items: center; gap: 6px; }
+
+        .caution-box {
+            background: #fdedec;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            margin-top: 15px;
+        }
+        .caution-box h4 { margin: 0 0 8px 0; color: #922b21; display: flex; align-items: center; gap: 6px; }
     </style>
 </head>
 <body>
@@ -210,10 +302,11 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
     <div class="tab-container">
         <div class="tabs">
             <button class="tab-btn active" onclick="openTab(event, 'simulacion')">Simulación Interactiva</button>
+            <button class="tab-btn" onclick="openTab(event, 'pasos')">Resolución Paso a Paso</button>
             <button class="tab-btn" onclick="openTab(event, 'teoria')">Resumen Teórico</button>
         </div>
 
-        <!-- PESTAÑA: SIMULACIÓN -->
+        <!-- PESTAÑA 1: SIMULACIÓN -->
         <div id="simulacion" class="tab-content active sim-layout">
             <div class="left-col">
                 <canvas id="simCanvas" width="800" height="350"></canvas>
@@ -273,7 +366,31 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             </div>
         </div>
 
-        <!-- PESTAÑA: TEORÍA -->
+        <!-- PESTAÑA 2: RESOLUCIÓN PASO A PASO -->
+        <div id="pasos" class="tab-content">
+            <div class="theory-content">
+                <div class="step-header">
+                    <div>
+                        <span id="stepBadge" class="status-badge" style="background-color: var(--secondary);">Paso 1 de 8</span>
+                        <h2 id="stepTitle" style="margin: 8px 0 0 0; color: var(--primary);">Título del paso</h2>
+                    </div>
+                    <div class="step-dots" id="stepDotsContainer">
+                        <!-- Botones circulares 1..8 generados por JS -->
+                    </div>
+                </div>
+
+                <div id="stepBody">
+                    <!-- Contenido dinámico del paso -->
+                </div>
+
+                <div class="btn-row" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <button id="btnPrevStep" class="action-btn" style="background-color: #7f8c8d;" onclick="changeStep(-1)">⬅ Paso Anterior</button>
+                    <button id="btnNextStep" class="action-btn" onclick="changeStep(1)">Paso Siguiente ➡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 3: TEORÍA -->
         <div id="teoria" class="tab-content">
             <div class="theory-content">
                 <h2>Resumen Teórico: Inducción y Fuerzas Magnéticas</h2>
@@ -318,32 +435,255 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             evt.currentTarget.className += " active";
         }
 
-        // --- SISTEMA FÍSICO Y VARIABLES ---
+        // --- LÓGICA DE RESOLUCIÓN PASO A PASO ---
+        const stepsData = [
+            {
+                title: "Lectura del Enunciado, Datos y Sistema de Referencia",
+                content: `
+                    <p>Antes de plantear ecuaciones, extraemos todos los datos del problema en el <b>Sistema Internacional (SI)</b> y definimos nuestros ejes coordenados:</p>
+                    <div class="formula-box">
+                        • <span class="var">Lado de la bobina (L):</span> 10 cm = <b>0,10 m</b><br>
+                        • <span class="var">Número de vueltas (N):</span> <b>10 espiras</b><br>
+                        • <span class="var">Resistencia eléctrica (R):</span> <b>10 Ω</b><br>
+                        • <span class="var">FEM de la pila (ε_pila):</span> <b>1 V</b> (polo positivo arriba, impulsa corriente en sentido <b>HORARIO</b>)<br>
+                        • <span class="var">Campo magnético (B):</span> <b>0,1 T</b> saliente (<b>+k̂</b> o eje +Z)<br>
+                        • <span class="var">Velocidad de traslación (v):</span> constante hacia la derecha (<b>+î</b> o eje +X)
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="tip-box">
+                            <h4>💡 Tip Pedagógico</h4>
+                            Siempre convierte los centímetros a metros (10 cm = 0,1 m) antes de empezar. Así te aseguras de que las fuerzas resulten directamente en Newtons (N) y el flujo en Webers (Wb).
+                        </div>
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            El enunciado indica <i>"despreciamos la inductancia de la espira"</i>. Esto significa que no hay autoinducción y los cambios de corriente frente a variaciones de flujo son instantáneos (Ley de Ohm directa).
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Inciso a) - Fase 1: Bobina completamente DENTRO del campo",
+                content: `
+                    <p>Analizamos qué ocurre mientras los cuatro lados de la bobina cuadrada se trasladan íntegramente dentro de la región donde existe el campo magnético uniforme <b>B</b>.</p>
+                    <div class="formula-box">
+                        1. <span class="var">Flujo Magnético total:</span><br>
+                        &nbsp;&nbsp;&nbsp;Φ_B = N · B · A = 10 · (0,1 T) · (0,1 m)² = <span class="res">0,01 Wb (Constante)</span><br><br>
+                        2. <span class="var">FEM Inducida (Ley de Faraday):</span><br>
+                        &nbsp;&nbsp;&nbsp;ε_ind = - dΦ_B / dt = <span class="res">0 V</span> (porque Φ_B no cambia con el tiempo)<br><br>
+                        3. <span class="var">Corriente en la bobina:</span><br>
+                        &nbsp;&nbsp;&nbsp;I_inducida = <span class="res">0 A</span><br>
+                        &nbsp;&nbsp;&nbsp;I_total = I_pila = ε_pila / R = 1 V / 10 Ω = <span class="res">0,1 A (Sentido HORARIO)</span>
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="tip-box">
+                            <h4>💡 Tip Pedagógico</h4>
+                            No confundas <b>tener flujo magnético</b> con <b>tener variación de flujo</b>. Aunque pasan líneas de campo por la bobina (Φ_B = 0,01 Wb), la cantidad de líneas no aumenta ni disminuye al moverse dentro de una zona uniforme.
+                        </div>
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            La pila conectada en la rama izquierda tiene su borne largo (+) arriba y el corto (-) abajo, por lo que establece de base una corriente convencional de 0,1 A en sentido horario.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Inciso b) - Fase 1: Fuerza externa DENTRO del campo",
+                content: `
+                    <p>Con la corriente de <b>0,1 A</b> circulando en sentido horario, calculamos la fuerza magnética sobre cada uno de los 4 lados de la bobina (1-2 superior, 2-3 derecho, 3-4 inferior, 4-1 izquierdo):</p>
+                    <div class="formula-box">
+                        • <span class="var">Magnitud en cada lado:</span> F = N · I · L · B = 10 · (0,1 A) · (0,1 m) · (0,1 T) = <b>0,01 N</b><br>
+                        • <span class="var">Lado superior (1→2, corriente +î):</span> F_12 = 0,01 N (<b>-ĵ</b>, hacia abajo)<br>
+                        • <span class="var">Lado inferior (3→4, corriente -î):</span> F_34 = 0,01 N (<b>+ĵ</b>, hacia arriba)<br>
+                        • <span class="var">Lado derecho (2→3, corriente -ĵ):</span> F_23 = 0,01 N (<b>-î</b>, hacia izquierda)<br>
+                        • <span class="var">Lado izquierdo (4→1, corriente +ĵ):</span> F_41 = 0,01 N (<b>+î</b>, hacia derecha)<br><br>
+                        <span class="var">Fuerza Magnética Neta:</span> ΣF_mag = F_12 + F_34 + F_23 + F_41 = <span class="res">0 N</span><br>
+                        <span class="var">Fuerza Externa necesaria:</span> Para mantener v = cte (a = 0) ⇒ <span class="res">F_ext = 0 N</span>
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            Una espira cerrada con corriente constante sumergida completamente en un campo magnético <b>uniforme</b> siempre experimenta una fuerza magnética neta nula, porque las fuerzas sobre lados opuestos se cancelan de a pares.
+                        </div>
+                        <div class="tip-box">
+                            <h4>💡 Tip Pedagógico</h4>
+                            Por Primera Ley de Newton, si la velocidad es constante, la aceleración es cero. Como no hay fuerza magnética neta frenando ni acelerando la bobina, no hace falta aplicar fuerza externa.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Inciso a) - Fase 2: Magnitud de la FEM y Corriente al SALIR",
+                content: `
+                    <p>En el instante en que el lado derecho (2-3) abandona la región con campo, el área sumergida disminuye a medida que la bobina avanza una distancia <i>x(t)</i>:</p>
+                    <div class="formula-box">
+                        1. <span class="var">Flujo en función del tiempo:</span><br>
+                        &nbsp;&nbsp;&nbsp;Φ_B(t) = N · B · L · x(t)  <i>(donde x(t) es el ancho que aún queda dentro)</i><br><br>
+                        2. <span class="var">Derivamos respecto al tiempo (dx/dt = -v):</span><br>
+                        &nbsp;&nbsp;&nbsp;|ε_ind| = |dΦ_B / dt| = N · B · L · v<br>
+                        &nbsp;&nbsp;&nbsp;|ε_ind| = 10 · (0,1 T) · (0,1 m) · v = <span class="res">0,1 · v  [Volts]</span><br><br>
+                        3. <span class="var">Corriente Inducida (magnitud):</span><br>
+                        &nbsp;&nbsp;&nbsp;|I_ind| = |ε_ind| / R = (0,1 · v) / 10 Ω = <span class="res">0,01 · v  [Amperes]</span>
+                    </div>
+                    <div class="caution-box">
+                        <h4>⚠️ ¡Cuidado con este error aritmético común!</h4>
+                        Al multiplicar <b>10 × 0,1 × 0,1</b>, el resultado es <b>0,1</b> (no 1). Por lo tanto, la FEM inducida es <b>0,1·v</b> y al dividir por R = 10 Ω obtenemos <b>I_ind = 0,01·v</b>.
+                    </div>
+                `
+            },
+            {
+                title: "Inciso a) - Fase 2: Sentido de circulación y Corriente Neta al SALIR",
+                content: `
+                    <p>Determinamos el sentido de la corriente inducida aplicando la <b>Ley de Lenz</b> y luego combinamos su efecto con la pila de 1 V:</p>
+                    <div class="formula-box">
+                        • <span class="var">Análisis de Lenz:</span> Al salir de la región, el flujo magnético saliente (⊙) <b>disminuye</b>. Para oponerse a esta pérdida, la bobina genera un campo magnético propio también saliente (⊙).<br>
+                        • <span class="var">Regla de la mano derecha:</span> Un campo saliente requiere una corriente inducida en sentido <span class="res">ANTIHORARIO</span>.<br><br>
+                        • <span class="var">Corriente Neta (superposición):</span> Como la pila impulsa corriente <b>horaria (0,1 A)</b> y la inducción es <b>antihoraria (0,01·v)</b>, ambas compiten restándose:<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">I_total = 0,1 - 0,01·v  [A]</span> <i>(tomando sentido horario como positivo)</i>
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="tip-box">
+                            <h4>💡 Tip Pedagógico (¡Pruébalo en la Simulación!)</h4>
+                            • Si <b>v &lt; 10 m/s</b> (ej. v = 5 m/s): gana la pila y la corriente neta sigue siendo <b>horaria</b>.<br>
+                            • Si <b>v = 10 m/s</b>: la FEM inducida vale 1 V y anula exactamente a la pila (<b>I_total = 0</b>).<br>
+                            • Si <b>v &gt; 10 m/s</b>: domina la inducción y la corriente neta se invierte a <b>antihoraria</b>.
+                        </div>
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            La Ley de Lenz expresa la conservación de la energía: la naturaleza siempre se opone al cambio de flujo magnético que origina la inducción.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Inciso b) - Fase 2: Fuerza Externa necesaria al SALIR",
+                content: `
+                    <p>Mientras la bobina está saliendo, el lado derecho (2-3) ya está fuera del campo (F_23 = 0). Los lados superior e inferior siguen cancelándose verticalmente. Solo actúa fuerza magnética sobre el <b>lado izquierdo (4-1)</b>:</p>
+                    <div class="formula-box">
+                        1. <span class="var">Fuerza magnética sobre el lado izquierdo (4-1):</span><br>
+                        &nbsp;&nbsp;&nbsp;F_41 = N · I_total · (L ĵ × B k̂) = N · I_total · L · B (+î)<br>
+                        &nbsp;&nbsp;&nbsp;F_41 = 10 · (0,1 - 0,01·v) · (0,1 m) · (0,1 T) (+î)<br>
+                        &nbsp;&nbsp;&nbsp;F_41 = <span class="warn">0,1 · (0,1 - 0,01·v) (+î)  [N]</span><br><br>
+                        2. <span class="var">Equilibrio dinámico (v = constante ⇒ ΣF = 0):</span><br>
+                        &nbsp;&nbsp;&nbsp;F_41 + F_ext = 0  ⇒  F_ext = - F_41<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">F_ext = - 0,1 · (0,1 - 0,01·v) î = (0,001·v - 0,01) î  [N]</span>
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="tip-box">
+                            <h4>💡 Interpretación física del signo</h4>
+                            • Si <b>v &lt; 10 m/s</b>: la corriente neta es horaria, por lo que el campo magnético <i>empuja</i> la espira hacia la derecha (+î). Para que no acelere, debes frenarla aplicando F_ext hacia la <b>IZQUIERDA (-î)</b>.<br>
+                            • Si <b>v &gt; 10 m/s</b>: la corriente neta es antihoraria, el campo magnético <i>frena</i> la espira (-î) y debes tirar de ella hacia la <b>DERECHA (+î)</b>.
+                        </div>
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            Recuerda el producto vectorial de versores: <b>ĵ × k̂ = +î</b>. Si la corriente sube por el lado izquierdo (+ĵ) y el campo sale (+k̂), la fuerza apunta a la derecha (+î).
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Incisos a) y b) - Fase 3: Cuando ya SALIÓ completamente",
+                content: `
+                    <p>Una vez que el lado izquierdo (4-1) cruza la frontera y toda la bobina queda en la región sin campo magnético (B = 0):</p>
+                    <div class="formula-box">
+                        • <span class="var">Flujo Magnético:</span> Φ_B = 0 Wb (Constante)<br>
+                        • <span class="var">FEM y Corriente Inducida:</span> ε_ind = 0 V  ⇒  <span class="res">I_inducida = 0 A</span><br>
+                        • <span class="var">Corriente en la bobina:</span> <span class="res">I_total = 0,1 A (Sentido HORARIO, solo por la pila)</span><br>
+                        • <span class="var">Fuerza Magnética y Externa:</span> Como B = 0 ⇒ F_mag = 0 ⇒ <span class="res">F_ext = 0 N</span>
+                    </div>
+                    <div class="reminder-box">
+                        <h4>📘 Recordatorio Teórico</h4>
+                        Fuera de la región magnetizada no existe interacción magnética con las cargas en movimiento del conductor. La bobina continúa moviéndose con velocidad constante por inercia (Primera Ley de Newton) sin requerir fuerza externa.
+                    </div>
+                `
+            },
+            {
+                title: "Cuadro Resumen Final de Resultados",
+                content: `
+                    <p>Aquí tienes la síntesis completa de las respuestas para los tres tramos solicitados en los incisos <b>a)</b> y <b>b)</b>:</p>
+                    <div class="formula-box" style="font-size: 0.95em;">
+                        <b>1. DENTRO DEL CAMPO:</b><br>
+                        &nbsp;&nbsp;• a) I_ind = <span class="res">0 A</span> | I_total = <span class="res">0,1 A (Horario)</span><br>
+                        &nbsp;&nbsp;• b) F_ext = <span class="res">0 N</span><br><br>
+                        <b>2. COMENZANDO A SALIR DEL CAMPO:</b><br>
+                        &nbsp;&nbsp;• a) I_ind = <span class="res">0,01·v [A] (Sentido ANTIHORARIO)</span> | I_total = <span class="res">0,1 - 0,01·v [A]</span><br>
+                        &nbsp;&nbsp;• b) F_ext = <span class="res">0,1 · (0,01·v - 0,1) î [N]</span><br><br>
+                        <b>3. FUERA DEL CAMPO (YA SALIÓ):</b><br>
+                        &nbsp;&nbsp;• a) I_ind = <span class="res">0 A</span> | I_total = <span class="res">0,1 A (Horario)</span><br>
+                        &nbsp;&nbsp;• b) F_ext = <span class="res">0 N</span>
+                    </div>
+                    <div class="tip-box">
+                        <h4>🎯 ¡Ponlo a prueba!</h4>
+                        Vuelve a la pestaña <b>"Simulación Interactiva"</b>, deja los valores por defecto (L = 0,10 m, N = 10, B = 0,1 T) y prueba cambiar la velocidad entre <b>v = 5 m/s</b>, <b>v = 10 m/s</b> y <b>v = 15 m/s</b> para verificar en vivo cómo cambian la corriente neta y el sentido de la flecha verde <b>Fext</b>.
+                    </div>
+                `
+            }
+        ];
+
+        let currentStep = 0;
+
+        function renderStep() {
+            const step = stepsData[currentStep];
+            document.getElementById('stepBadge').innerText = `Paso ${currentStep + 1} de ${stepsData.length}`;
+            document.getElementById('stepTitle').innerText = step.title;
+            document.getElementById('stepBody').innerHTML = step.content;
+
+            // Actualizar botones
+            document.getElementById('btnPrevStep').disabled = (currentStep === 0);
+            const btnNext = document.getElementById('btnNextStep');
+            if (currentStep === stepsData.length - 1) {
+                btnNext.innerText = "✔ Finalizado";
+                btnNext.disabled = true;
+            } else {
+                btnNext.innerText = "Paso Siguiente ➡";
+                btnNext.disabled = false;
+            }
+
+            // Renderizar puntos indicadores
+            const dotsContainer = document.getElementById('stepDotsContainer');
+            dotsContainer.innerHTML = '';
+            stepsData.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'step-dot' + (idx === currentStep ? ' active' : (idx < currentStep ? ' completed' : ''));
+                dot.innerText = idx + 1;
+                dot.title = `Ir al paso ${idx + 1}`;
+                dot.onclick = () => {
+                    currentStep = idx;
+                    renderStep();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function changeStep(delta) {
+            const next = currentStep + delta;
+            if (next >= 0 && next < stepsData.length) {
+                currentStep = next;
+                renderStep();
+            }
+        }
+
+        // --- SISTEMA FÍSICO Y VARIABLES (SIMULACIÓN) ---
         const canvas = document.getElementById('simCanvas');
         const ctx = canvas.getContext('2d');
         const pixelsPerMeter = 1000; 
         
-        // Zonas de Campo (en metros)
         const B_startX = 0.3;
         const B_endX = 0.6;
-        const Epila = 1;  // V (Impulsa corriente Horaria)
-        const R_res = 10; // Ohms
+        const Epila = 1;  
+        const R_res = 10; 
 
-        // Estados controlados por usuario
         let params = {
-            size: 0.10, // Lado del cuadrado
+            size: 0.10,
             N: 10,
             v: 5,
             B: 0.1,
             dir: 'z_out'
         };
 
-        // Estado Dinámico
         let cx = 0.1; 
         let isPlaying = true;
         let lastTime = 0;
 
-        // --- ELEMENTOS DEL DOM ---
         const ui = {
             sizeSlider: document.getElementById('sizeSlider'),
             sizeVal: document.getElementById('sizeVal'),
@@ -361,7 +701,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             explanationText: document.getElementById('explanationText')
         };
 
-        // --- EVENT LISTENER ---
         function updateParams() {
             params.size = parseFloat(ui.sizeSlider.value);
             params.N = parseInt(ui.nSlider.value);
@@ -395,7 +734,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             draw();
         });
 
-        // --- MOTOR FÍSICO ---
         function calculatePhysics() {
             let state = '';
             let ext = params.size / 2; 
@@ -446,7 +784,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             return { state, dAdt, Leff, Eind: Eind_cw, I, Fm: Fx, Fext };
         }
 
-        // --- DIBUJO Y ACTUALIZACIÓN ---
         function update(time) {
             if (!lastTime) lastTime = time;
             const dt = (time - lastTime) / 1000;
@@ -570,7 +907,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             context.stroke();
         }
 
-        // --- ACTUALIZACIÓN DE TEXTO MATEMÁTICO ---
         function updatePhysics() {
             const p = calculatePhysics();
             
@@ -580,7 +916,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
 
             let isZFlux = (params.dir === 'z_out' || params.dir === 'z_in');
             
-            // Determinación explícita del sentido de la corriente inducida (Ley de Lenz)
             let sentidoInducidoText = "Nulo (sin variación de flujo)";
             if (isZFlux && (p.state === 'ingresando' || p.state === 'saliendo')) {
                 if (params.dir === 'z_out') {
@@ -649,6 +984,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
         }
 
         // --- INIT ---
+        renderStep();
         updateParams();
         requestAnimationFrame(update);
 
@@ -659,6 +995,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
 
     components.html(
         html_induccion,
-        height=1100,
+        height=1150,
         scrolling=True
     )
