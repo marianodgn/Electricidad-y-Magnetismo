@@ -72,7 +72,8 @@ modulo_elegido = st.sidebar.radio(
     "Módulos disponibles:",
     [
         "🧲 Inducción Electromagnética",
-        "🔌 Circuitos Eléctricos (Kirchhoff)"
+        "🔌 Circuitos Eléctricos (Kirchhoff)",
+        "〰️ Corriente Alterna (Antirresonancia)"
     ]
 )
 
@@ -124,7 +125,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             align-items: center;
         }
 
-        /* Pestañas */
         .tab-container { width: 100%; max-width: 1250px; margin-bottom: 20px; }
         .tabs { display: flex; gap: 5px; border-bottom: 2px solid var(--secondary); flex-wrap: wrap; }
         .tab-btn {
@@ -139,7 +139,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
         .tab-content { display: none; padding: 20px 0; }
         .tab-content.active { display: flex; }
 
-        /* Contenedor principal de la Simulación */
         .sim-layout {
             display: flex; flex-direction: row; gap: 20px; width: 100%;
             justify-content: center; flex-wrap: wrap;
@@ -183,7 +182,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             background-color: var(--primary); text-align: center;
         }
 
-        /* Bloque matemático */
         .math-block {
             background: #1a252c; 
             color: #ecf0f1;
@@ -199,12 +197,10 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
         .highlight { font-weight: bold; color: #ff4757; }
         .force-highlight { font-weight: bold; color: #2ed573; }
 
-        /* Estilos Teoría y Resolución Paso a Paso */
         .theory-content { background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; line-height: 1.6; font-size: 1.05em; }
         .theory-content h3 { color: var(--secondary); border-bottom: 1px solid #eee; padding-bottom: 5px; }
         .theory-content ul { padding-left: 20px; }
 
-        /* Stepper UI */
         .step-header {
             display: flex;
             justify-content: space-between;
@@ -215,49 +211,29 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             flex-wrap: wrap;
             gap: 10px;
         }
-        .step-dots {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .step-dots { display: flex; gap: 8px; flex-wrap: wrap; }
         .step-dot {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #e1e8ed;
-            color: #333;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.2s;
-            font-size: 0.9em;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #e1e8ed; color: #333; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; border: 2px solid transparent;
+            transition: all 0.2s; font-size: 0.9em;
         }
         .step-dot:hover { background: #d0d7de; }
         .step-dot.active {
-            background: var(--secondary);
-            color: white;
-            border-color: var(--primary);
-            transform: scale(1.1);
+            background: var(--secondary); color: white;
+            border-color: var(--primary); transform: scale(1.1);
         }
         .step-dot.completed {
-            background: #d4efdf;
-            color: var(--success);
-            border-color: var(--success);
+            background: #d4efdf; color: var(--success); border-color: var(--success);
         }
 
         .formula-box {
-            background: #1a252c;
-            color: #ffffff;
-            padding: 18px;
-            border-radius: 8px;
+            background: #1a252c; color: #ffffff;
+            padding: 18px; border-radius: 8px;
             font-family: "Courier New", Courier, monospace;
-            font-size: 1.05em;
-            line-height: 1.7;
-            margin: 15px 0;
-            border-left: 5px solid #66fcf1;
+            font-size: 1.05em; line-height: 1.7;
+            margin: 15px 0; border-left: 5px solid #66fcf1;
         }
         .formula-box span.var { color: #66fcf1; font-weight: bold; }
         .formula-box span.res { color: #2ed573; font-weight: bold; font-size: 1.1em; }
@@ -270,30 +246,20 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             margin-top: 15px;
         }
         .tip-box {
-            background: #fef9e7;
-            border-left: 5px solid #f1c40f;
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 0.95em;
+            background: #fef9e7; border-left: 5px solid #f1c40f;
+            padding: 15px; border-radius: 6px; font-size: 0.95em;
         }
         .tip-box h4 { margin: 0 0 8px 0; color: #b7950b; display: flex; align-items: center; gap: 6px; }
 
         .reminder-box {
-            background: #ebf5fb;
-            border-left: 5px solid #2980b9;
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 0.95em;
+            background: #ebf5fb; border-left: 5px solid #2980b9;
+            padding: 15px; border-radius: 6px; font-size: 0.95em;
         }
         .reminder-box h4 { margin: 0 0 8px 0; color: #1a5276; display: flex; align-items: center; gap: 6px; }
 
         .caution-box {
-            background: #fdedec;
-            border-left: 5px solid #e74c3c;
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 0.95em;
-            margin-top: 15px;
+            background: #fdedec; border-left: 5px solid #e74c3c;
+            padding: 15px; border-radius: 6px; font-size: 0.95em; margin-top: 15px;
         }
         .caution-box h4 { margin: 0 0 8px 0; color: #922b21; display: flex; align-items: center; gap: 6px; }
     </style>
@@ -357,12 +323,8 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                         <span>Estado:</span>
                         <span id="faseActual" class="status-badge">AFUERA</span>
                     </div>
-                    <div class="math-block" id="mathDetails">
-                        <!-- Generado por JS -->
-                    </div>
-                    <div id="explanationText" style="font-size: 0.9em; color: #333; margin-top: 5px; background: #fdf2e9; padding: 10px; border-radius: 5px; border-left: 4px solid var(--accent); font-weight: bold;">
-                        <!-- Explicación conceptual -->
-                    </div>
+                    <div class="math-block" id="mathDetails"></div>
+                    <div id="explanationText" style="font-size: 0.9em; color: #333; margin-top: 5px; background: #fdf2e9; padding: 10px; border-radius: 5px; border-left: 4px solid var(--accent); font-weight: bold;"></div>
                 </div>
             </div>
         </div>
@@ -375,14 +337,10 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                         <span id="stepBadge" class="status-badge" style="background-color: var(--secondary);">Paso 1 de 8</span>
                         <h2 id="stepTitle" style="margin: 8px 0 0 0; color: var(--primary);">Título del paso</h2>
                     </div>
-                    <div class="step-dots" id="stepDotsContainer">
-                        <!-- Botones circulares 1..8 generados por JS -->
-                    </div>
+                    <div class="step-dots" id="stepDotsContainer"></div>
                 </div>
 
-                <div id="stepBody">
-                    <!-- Contenido dinámico del paso -->
-                </div>
+                <div id="stepBody"></div>
 
                 <div class="btn-row" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">
                     <button id="btnPrevStep" class="action-btn" style="background-color: #7f8c8d;" onclick="changeStep(-1)">⬅ Paso Anterior</button>
@@ -425,7 +383,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
     </div>
 
     <script>
-        // --- GESTIÓN DE PESTAÑAS ---
         function openTab(evt, tabName) {
             let i, tabcontent, tablinks;
             tabcontent = document.getElementsByClassName("tab-content");
@@ -436,7 +393,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             evt.currentTarget.className += " active";
         }
 
-        // --- LÓGICA DE RESOLUCIÓN PASO A PASO ---
         const stepsData = [
             {
                 title: "Lectura del Enunciado, Datos y Sistema de Referencia",
@@ -661,7 +617,6 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             }
         }
 
-        // --- SISTEMA FÍSICO Y VARIABLES (SIMULACIÓN) ---
         const canvas = document.getElementById('simCanvas');
         const ctx = canvas.getContext('2d');
         const pixelsPerMeter = 1000; 
@@ -671,14 +626,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
         const Epila = 1;  
         const R_res = 10; 
 
-        let params = {
-            size: 0.10,
-            N: 10,
-            v: 5,
-            B: 0.1,
-            dir: 'z_out'
-        };
-
+        let params = { size: 0.10, N: 10, v: 5, B: 0.1, dir: 'z_out' };
         let cx = 0.1; 
         let isPlaying = true;
         let lastTime = 0;
@@ -742,19 +690,11 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             let Leff = params.size; 
             let dAdt = 0;           
 
-            if (rightEdge < B_startX) {
-                state = 'afuera_pre';
-            } else if (leftEdge > B_endX) {
-                state = 'afuera_post';
-            } else if (rightEdge >= B_startX && leftEdge <= B_startX) {
-                state = 'ingresando';
-                dAdt = Leff * params.v; 
-            } else if (rightEdge >= B_endX && leftEdge <= B_endX) {
-                state = 'saliendo';
-                dAdt = -Leff * params.v; 
-            } else if (leftEdge >= B_startX && rightEdge <= B_endX) {
-                state = 'adentro';
-            }
+            if (rightEdge < B_startX) state = 'afuera_pre';
+            else if (leftEdge > B_endX) state = 'afuera_post';
+            else if (rightEdge >= B_startX && leftEdge <= B_startX) { state = 'ingresando'; dAdt = Leff * params.v; }
+            else if (rightEdge >= B_endX && leftEdge <= B_endX) { state = 'saliendo'; dAdt = -Leff * params.v; }
+            else if (leftEdge >= B_startX && rightEdge <= B_endX) state = 'adentro';
 
             let Eind_cw = 0; 
             let isZFlux = (params.dir === 'z_out' || params.dir === 'z_in');
@@ -770,16 +710,11 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             let Fx = 0; 
             
             if (isZFlux && Leff > 0) {
-                if (state === 'ingresando') {
-                    Fx = - I * Leff * Bz * params.N; 
-                } 
-                else if (state === 'saliendo') {
-                    Fx = I * Leff * Bz * params.N;
-                }
+                if (state === 'ingresando') Fx = - I * Leff * Bz * params.N; 
+                else if (state === 'saliendo') Fx = I * Leff * Bz * params.N;
             }
 
             let Fext = -Fx;
-
             return { state, dAdt, Leff, Eind: Eind_cw, I, Fm: Fx, Fext };
         }
 
@@ -820,11 +755,8 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                             ctx.moveTo(x-5, y-5); ctx.lineTo(x+5, y+5);
                             ctx.moveTo(x+5, y-5); ctx.lineTo(x-5, y+5);
                             ctx.stroke();
-                        } else if (params.dir === 'x') {
-                            drawArrowDir(ctx, x-10, y, x+10, y);
-                        } else if (params.dir === 'y') {
-                            drawArrowDir(ctx, x, y+10, x, y-10);
-                        }
+                        } else if (params.dir === 'x') drawArrowDir(ctx, x-10, y, x+10, y);
+                        else if (params.dir === 'y') drawArrowDir(ctx, x, y+10, x, y-10);
                     }
                 }
             }
@@ -838,29 +770,22 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             const pxSize = params.size * pixelsPerMeter;
             
             ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 4;
-            
-            const left = pxCx - pxSize/2; 
-            const right = pxCx + pxSize/2;
-            const top = cy - pxSize/2; 
-            const bot = cy + pxSize/2;
+            const left = pxCx - pxSize/2, right = pxCx + pxSize/2;
+            const top = cy - pxSize/2, bot = cy + pxSize/2;
             
             ctx.beginPath();
             ctx.moveTo(left, top); ctx.lineTo(right, top); 
-            ctx.lineTo(right, bot); 
-            ctx.lineTo(left, bot); 
-            ctx.lineTo(left, cy + 15); 
-            ctx.stroke();
+            ctx.lineTo(right, bot); ctx.lineTo(left, bot); 
+            ctx.lineTo(left, cy + 15); ctx.stroke();
             
             ctx.beginPath();
-            ctx.moveTo(left, cy - 15); ctx.lineTo(left, top); 
-            ctx.stroke();
+            ctx.moveTo(left, cy - 15); ctx.lineTo(left, top); ctx.stroke();
             
             drawBattery(left, cy);
             drawCurrentArrows(pxCx, cy, pxSize, p.I);
 
             if ((p.state === 'ingresando' || p.state === 'saliendo') && Math.abs(p.Fm) > 0.001) {
                 let fxX = p.state === 'ingresando' ? pxCx + pxSize/2 : pxCx - pxSize/2;
-                
                 ctx.strokeStyle = '#2980b9'; ctx.fillStyle = '#2980b9';
                 let fmPx = p.Fm > 0 ? 50 : -50;
                 drawArrowDir(ctx, fxX, cy, fxX + fmPx, cy);
@@ -897,7 +822,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
 
         function drawArrowDir(context, fromx, fromy, tox, toy) {
             const headlen = 8;
-            const dx = tox - fromx; const dy = toy - fromy;
+            const dx = tox - fromx, dy = toy - fromy;
             const angle = Math.atan2(dy, dx);
             context.beginPath(); context.moveTo(fromx, fromy); context.lineTo(tox, toy);
             context.lineTo(tox - headlen * Math.cos(angle - Math.PI/6), toy - headlen * Math.sin(angle - Math.PI/6));
@@ -908,34 +833,22 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
 
         function updatePhysics() {
             const p = calculatePhysics();
-            
             ui.faseActual.innerText = p.state.replace('_pre', '').replace('_post', '').toUpperCase();
             ui.faseActual.style.backgroundColor = (p.state === 'adentro') ? '#1a5276' : 
                                                   (p.state === 'ingresando' || p.state === 'saliendo') ? '#e67e22' : '#7f8c8d';
 
             let isZFlux = (params.dir === 'z_out' || params.dir === 'z_in');
-            
             let sentidoInducidoText = "Nulo (sin variación de flujo)";
             if (isZFlux && (p.state === 'ingresando' || p.state === 'saliendo')) {
                 if (params.dir === 'z_out') {
-                    if (p.state === 'ingresando') {
-                        sentidoInducidoText = "Anti-horario (opone aumento de flujo saliente)";
-                    } else {
-                        sentidoInducidoText = "Horario (opone disminución de flujo saliente)";
-                    }
-                } else if (params.dir === 'z_in') {
-                    if (p.state === 'ingresando') {
-                        sentidoInducidoText = "Horario (opone aumento de flujo entrante)";
-                    } else {
-                        sentidoInducidoText = "Anti-horario (opone disminución de flujo entrante)";
-                    }
+                    sentidoInducidoText = p.state === 'ingresando' ? "Anti-horario (opone aumento de flujo saliente)" : "Horario (opone disminución de flujo saliente)";
+                } else {
+                    sentidoInducidoText = p.state === 'ingresando' ? "Horario (opone aumento de flujo entrante)" : "Anti-horario (opone disminución de flujo entrante)";
                 }
             }
 
             let dirI = p.I > 0 ? "(Horario)" : (p.I < 0 ? "(Anti-horario)" : "");
-            
-            let mathHTML = ``;
-            let expText = ``;
+            let mathHTML = ``, expText = ``;
 
             if (!isZFlux) {
                 mathHTML = `
@@ -947,8 +860,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                     <b>Fuerza Magnética (F<sub>m</sub>):</b> <span class="highlight">0.0000 N</span><br>
                 `;
                 expText = `Al estar el campo B alineado en X o Y, no hay líneas de campo atravesando la superficie. No hay inducción.`;
-            } 
-            else if (p.state === 'afuera_pre' || p.state === 'afuera_post' || p.state === 'adentro') {
+            } else if (p.state === 'afuera_pre' || p.state === 'afuera_post' || p.state === 'adentro') {
                 mathHTML = `
                     <b>Flujo Magnético (Φ):</b> <b>Constante</b><br>
                     <b>Variación (dΦ/dt):</b> <b>0.00 Wb/s</b><br>
@@ -959,8 +871,7 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                     <b>Fuerza Externa (F<sub>ext</sub>):</b> <span class="force-highlight">0.0000 N</span>
                 `;
                 expText = p.state === 'adentro' ? `Estando totalmente adentro, el flujo es constante (dΦ/dt = 0). Sin variación, no hay corriente inducida.` : `La espira está fuera del campo. No hay flujo magnético.`;
-            } 
-            else {
+            } else {
                 let faseTxt = p.state === 'ingresando' ? 'aumenta' : 'disminuye';
                 mathHTML = `
                     <b>Lado activo (L):</b> <b>${p.Leff.toFixed(3)} m</b><br>
@@ -971,10 +882,8 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
                     <b>Fuerza Magnética (F<sub>m</sub>):</b> <span class="highlight">${Math.abs(p.Fm).toFixed(4)} N</span><br>
                     <b>Fuerza Externa (F<sub>ext</sub>):</b> <span class="force-highlight">${Math.abs(p.Fext).toFixed(4)} N</span>
                 `;
-                
                 let dirExt = p.Fext > 0 ? "la DERECHA" : "la IZQUIERDA";
                 if (Math.abs(p.Fext) < 0.0001) dirExt = "ningún lado (F=0)";
-                
                 expText = `Al ${p.state}, el flujo ${faseTxt}. Por Ley de Lenz, la corriente inducida circula en sentido <b>${sentidoInducidoText}</b> generando un freno de <b>${Math.abs(p.Fm).toFixed(4)} N</b>. Debes aplicar <b>Fext</b> hacia ${dirExt}.`;
             }
             
@@ -982,21 +891,15 @@ if modulo_elegido == "🧲 Inducción Electromagnética":
             ui.explanationText.innerHTML = `<strong>Análisis Físico:</strong> ${expText}`;
         }
 
-        // --- INIT ---
         renderStep();
         updateParams();
         requestAnimationFrame(update);
-
     </script>
 </body>
 </html>
 """
 
-    components.html(
-        html_induccion,
-        height=1150,
-        scrolling=True
-    )
+    components.html(html_induccion, height=1150, scrolling=True)
 
 # ==========================================================
 # MÓDULO 2: CIRCUITOS ELÉCTRICOS (LEYES DE KIRCHHOFF)
@@ -1116,16 +1019,10 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
         .theory-content h3 { color: var(--secondary); border-bottom: 1px solid #eee; padding-bottom: 5px; }
         .theory-content ul { padding-left: 20px; }
 
-        /* Stepper UI */
         .step-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #eee; padding-bottom: 12px; margin-bottom: 15px;
+            flex-wrap: wrap; gap: 10px;
         }
         .step-dots { display: flex; gap: 8px; flex-wrap: wrap; }
         .step-dot {
@@ -1136,13 +1033,8 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             transition: all 0.2s; font-size: 0.9em;
         }
         .step-dot:hover { background: #d0d7de; }
-        .step-dot.active {
-            background: var(--secondary); color: white;
-            border-color: var(--primary); transform: scale(1.1);
-        }
-        .step-dot.completed {
-            background: #d4efdf; color: var(--success); border-color: var(--success);
-        }
+        .step-dot.active { background: var(--secondary); color: white; border-color: var(--primary); transform: scale(1.1); }
+        .step-dot.completed { background: #d4efdf; color: var(--success); border-color: var(--success); }
 
         .formula-box {
             background: #1a252c; color: #ffffff;
@@ -1155,28 +1047,12 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
         .formula-box span.res { color: #2ed573; font-weight: bold; font-size: 1.08em; }
         .formula-box span.warn { color: #f1c40f; font-weight: bold; }
 
-        .pedagogical-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .tip-box {
-            background: #fef9e7; border-left: 5px solid #f1c40f;
-            padding: 15px; border-radius: 6px; font-size: 0.95em;
-        }
+        .pedagogical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 15px; }
+        .tip-box { background: #fef9e7; border-left: 5px solid #f1c40f; padding: 15px; border-radius: 6px; font-size: 0.95em; }
         .tip-box h4 { margin: 0 0 8px 0; color: #b7950b; }
-
-        .reminder-box {
-            background: #ebf5fb; border-left: 5px solid #2980b9;
-            padding: 15px; border-radius: 6px; font-size: 0.95em;
-        }
+        .reminder-box { background: #ebf5fb; border-left: 5px solid #2980b9; padding: 15px; border-radius: 6px; font-size: 0.95em; }
         .reminder-box h4 { margin: 0 0 8px 0; color: #1a5276; }
-
-        .caution-box {
-            background: #fdedec; border-left: 5px solid #e74c3c;
-            padding: 15px; border-radius: 6px; font-size: 0.95em; margin-top: 15px;
-        }
+        .caution-box { background: #fdedec; border-left: 5px solid #e74c3c; padding: 15px; border-radius: 6px; font-size: 0.95em; margin-top: 15px; }
         .caution-box h4 { margin: 0 0 8px 0; color: #922b21; }
     </style>
 </head>
@@ -1234,12 +1110,8 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                         <span>Incógnitas calculadas:</span>
                         <span class="status-badge" style="background-color: #27ae60;">V₁ , I₂ , I₃</span>
                     </div>
-                    <div class="math-block" id="circuitMathDetails">
-                        <!-- Actualizado por JS -->
-                    </div>
-                    <div id="circuitExplanation" style="font-size: 0.9em; color: #333; margin-top: 5px; background: #ebf5fb; padding: 12px; border-radius: 5px; border-left: 4px solid var(--secondary); font-weight: bold;">
-                        <!-- Explicación física -->
-                    </div>
+                    <div class="math-block" id="circuitMathDetails"></div>
+                    <div id="circuitExplanation" style="font-size: 0.9em; color: #333; margin-top: 5px; background: #ebf5fb; padding: 12px; border-radius: 5px; border-left: 4px solid var(--secondary); font-weight: bold;"></div>
                 </div>
             </div>
         </div>
@@ -1252,14 +1124,10 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                         <span id="cStepBadge" class="status-badge" style="background-color: var(--secondary);">Paso 1 de 7</span>
                         <h2 id="cStepTitle" style="margin: 8px 0 0 0; color: var(--primary);">Título del paso</h2>
                     </div>
-                    <div class="step-dots" id="cStepDotsContainer">
-                        <!-- Botones 1..7 generados por JS -->
-                    </div>
+                    <div class="step-dots" id="cStepDotsContainer"></div>
                 </div>
 
-                <div id="cStepBody">
-                    <!-- Contenido dinámico -->
-                </div>
+                <div id="cStepBody"></div>
 
                 <div class="btn-row" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">
                     <button id="btnCPrevStep" class="action-btn" style="background-color: #7f8c8d;" onclick="changeCStep(-1)">⬅ Paso Anterior</button>
@@ -1276,7 +1144,7 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                 <h3>1. Topología de un Circuito</h3>
                 <ul>
                     <li><b>Nodo:</b> Punto de unión donde concurren tres o más conductores (en nuestro circuito: el nodo superior A y el nodo inferior B).</li>
-                    <li><b>Rama:</b> Trayectoria comprendida entre dos nodos consecutivos por la cual circula una única corriente. Este circuito posee <b>3 ramas</b> (izquierda con $I_1$, central con $I_2$, derecha con $I_3$).</li>
+                    <li><b>Rama:</b> Trayectoria comprendida entre dos nodos consecutivos por la cual circula una única corriente. Este circuito posee <b>3 ramas</b> (izquierda con I₁, central con I₂, derecha con I₃).</li>
                     <li><b>Malla:</b> Cualquier trayectoria cerrada dentro del circuito que no pasa dos veces por el mismo nodo.</li>
                 </ul>
 
@@ -1295,13 +1163,12 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                 </ul>
 
                 <h3>5. ¿Qué significa obtener una corriente negativa?</h3>
-                <p>Si al resolver el sistema de ecuaciones una corriente resulta con signo negativo (por ejemplo, $I_2 &lt; 0$), el valor numérico es correcto, pero indica que el <b>sentido real de circulación</b> de la corriente física es opuesto al sentido de la flecha dibujada inicialmente.</p>
+                <p>Si al resolver el sistema de ecuaciones una corriente resulta con signo negativo (por ejemplo, I₂ &lt; 0), el valor numérico es correcto, pero indica que el <b>sentido real de circulación</b> de la corriente física es opuesto al sentido de la flecha dibujada inicialmente.</p>
             </div>
         </div>
     </div>
 
     <script>
-        // --- GESTIÓN DE PESTAÑAS ---
         function openTabCircuit(evt, tabName) {
             let i, tabcontent, tablinks;
             tabcontent = document.getElementsByClassName("tab-content");
@@ -1312,7 +1179,6 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             evt.currentTarget.className += " active";
         }
 
-        // --- RESOLUCIÓN PASO A PASO ---
         const circuitStepsData = [
             {
                 title: "Identificación de Datos, Nodos, Ramas y Polaridades",
@@ -1447,7 +1313,7 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                     </div>
                     <div class="tip-box">
                         <h4>🎯 ¡Experimenta en la Simulación!</h4>
-                        Vuelve a la pestaña <b>"Simulación Interactiva"</b> y prueba bajar la fuente <b>V₂</b> por debajo de 12 V (por ejemplo a 5 V). Verás cómo <b>I₂</b> cambia de signo y las cargas animadas en la rama central invierten su sentido hacia abajo.
+                        Vuelve a la pestaña <b>"Simulación Interactiva"</b> y prueba bajar la fuente <b>V₂</b> por debajo de 10 V (por ejemplo a 5 V). Verás cómo <b>I₂</b> cambia de signo y las cargas animadas en la rama central invierten su sentido hacia abajo.
                     </div>
                 `
             }
@@ -1478,10 +1344,7 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                 dot.className = 'step-dot' + (idx === currentCStep ? ' active' : (idx < currentCStep ? ' completed' : ''));
                 dot.innerText = idx + 1;
                 dot.title = `Ir al paso ${idx + 1}`;
-                dot.onclick = () => {
-                    currentCStep = idx;
-                    renderCStep();
-                };
+                dot.onclick = () => { currentCStep = idx; renderCStep(); };
                 dotsContainer.appendChild(dot);
             });
         }
@@ -1494,33 +1357,18 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             }
         }
 
-        // --- SIMULACIÓN INTERACTIVA DEL CIRCUITO ---
         const cCanvas = document.getElementById('circuitCanvas');
         const cCtx = cCanvas.getContext('2d');
 
-        let cParams = {
-            I1: 2.0,
-            V2: 21,
-            R1: 12,
-            R2: 6,
-            R3: 5
-        };
-
-        let animRunning = true;
-        let animPhase = 0;
-        let lastCTime = 0;
+        let cParams = { I1: 2.0, V2: 21, R1: 12, R2: 6, R3: 5 };
+        let animRunning = true, animPhase = 0, lastCTime = 0;
 
         const cUi = {
-            i1Slider: document.getElementById('i1Slider'),
-            i1Val: document.getElementById('i1Val'),
-            v2Slider: document.getElementById('v2Slider'),
-            v2Val: document.getElementById('v2Val'),
-            r1Slider: document.getElementById('r1Slider'),
-            r1Val: document.getElementById('r1Val'),
-            r2Slider: document.getElementById('r2Slider'),
-            r2Val: document.getElementById('r2Val'),
-            r3Slider: document.getElementById('r3Slider'),
-            r3Val: document.getElementById('r3Val'),
+            i1Slider: document.getElementById('i1Slider'), i1Val: document.getElementById('i1Val'),
+            v2Slider: document.getElementById('v2Slider'), v2Val: document.getElementById('v2Val'),
+            r1Slider: document.getElementById('r1Slider'), r1Val: document.getElementById('r1Val'),
+            r2Slider: document.getElementById('r2Slider'), r2Val: document.getElementById('r2Val'),
+            r3Slider: document.getElementById('r3Slider'), r3Val: document.getElementById('r3Val'),
             btnToggleAnim: document.getElementById('btnToggleAnim'),
             btnResetCircuit: document.getElementById('btnResetCircuit'),
             mathDetails: document.getElementById('circuitMathDetails'),
@@ -1528,19 +1376,11 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
         };
 
         function solveCircuit() {
-            // Nodo A: I1 + I2 = I3  => I3 = I1 + I2
-            // Malla Derecha (horaria): -I2*R2 + V2 - I3*R3 = 0
-            // -I2*R2 + V2 - (I1 + I2)*R3 = 0
-            // V2 - I1*R3 = I2*(R2 + R3)
             const I2 = (cParams.V2 - cParams.I1 * cParams.R3) / (cParams.R2 + cParams.R3);
             const I3 = cParams.I1 + I2;
-            // Malla Izquierda (horaria): +V1 - I1*R1 + I2*R2 = 0
             const V1 = cParams.I1 * cParams.R1 - I2 * cParams.R2;
-
-            const P_fuentes = V1 * cParams.I1 + cParams.V2 * I3;
             const P_resistores = (cParams.I1 ** 2) * cParams.R1 + (I2 ** 2) * cParams.R2 + (I3 ** 2) * cParams.R3;
-
-            return { I2, I3, V1, P_fuentes, P_resistores };
+            return { I2, I3, V1, P_resistores };
         }
 
         function updateCircuitParams() {
@@ -1555,7 +1395,6 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             cUi.r1Val.innerText = cParams.R1 + " Ω";
             cUi.r2Val.innerText = cParams.R2 + " Ω";
             cUi.r3Val.innerText = cParams.R3 + " Ω";
-
             updateCircuitUI();
         }
 
@@ -1571,11 +1410,8 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
         });
 
         cUi.btnResetCircuit.addEventListener('click', () => {
-            cUi.i1Slider.value = 2.0;
-            cUi.v2Slider.value = 21;
-            cUi.r1Slider.value = 12;
-            cUi.r2Slider.value = 6;
-            cUi.r3Slider.value = 5;
+            cUi.i1Slider.value = 2.0; cUi.v2Slider.value = 21;
+            cUi.r1Slider.value = 12; cUi.r2Slider.value = 6; cUi.r3Slider.value = 5;
             updateCircuitParams();
         });
 
@@ -1605,115 +1441,75 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             }
         }
 
-        // --- DIBUJO DEL CIRCUITO EN CANVAS ---
         function drawResistorV(ctx, x, yCenter, height, label) {
-            const zigzags = 6;
-            const step = height / zigzags;
-            const amp = 11;
-            ctx.strokeStyle = '#1f4e78';
-            ctx.lineWidth = 3;
+            const zigzags = 6, step = height / zigzags, amp = 11;
+            ctx.strokeStyle = '#1f4e78'; ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(x, yCenter - height / 2);
             for (let i = 0; i < zigzags; i++) {
-                const y1 = yCenter - height / 2 + i * step + step * 0.25;
-                const y2 = yCenter - height / 2 + i * step + step * 0.75;
-                const y3 = yCenter - height / 2 + (i + 1) * step;
-                ctx.lineTo(x - amp, y1);
-                ctx.lineTo(x + amp, y2);
-                ctx.lineTo(x, y3);
+                ctx.lineTo(x - amp, yCenter - height / 2 + i * step + step * 0.25);
+                ctx.lineTo(x + amp, yCenter - height / 2 + i * step + step * 0.75);
+                ctx.lineTo(x, yCenter - height / 2 + (i + 1) * step);
             }
             ctx.stroke();
-
-            ctx.fillStyle = '#111';
-            ctx.font = 'bold 15px Segoe UI, Arial';
+            ctx.fillStyle = '#111'; ctx.font = 'bold 15px Segoe UI, Arial';
             ctx.fillText(label, x + 18, yCenter + 5);
         }
 
         function drawResistorH(ctx, xCenter, y, width, label) {
-            const zigzags = 6;
-            const step = width / zigzags;
-            const amp = 11;
-            ctx.strokeStyle = '#1f4e78';
-            ctx.lineWidth = 3;
+            const zigzags = 6, step = width / zigzags, amp = 11;
+            ctx.strokeStyle = '#1f4e78'; ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(xCenter - width / 2, y);
             for (let i = 0; i < zigzags; i++) {
-                const x1 = xCenter - width / 2 + i * step + step * 0.25;
-                const x2 = xCenter - width / 2 + i * step + step * 0.75;
-                const x3 = xCenter - width / 2 + (i + 1) * step;
-                ctx.lineTo(x1, y - amp);
-                ctx.lineTo(x2, y + amp);
-                ctx.lineTo(x3, y);
+                ctx.lineTo(xCenter - width / 2 + i * step + step * 0.25, y - amp);
+                ctx.lineTo(xCenter - width / 2 + i * step + step * 0.75, y + amp);
+                ctx.lineTo(xCenter - width / 2 + (i + 1) * step, y);
             }
             ctx.stroke();
-
-            ctx.fillStyle = '#111';
-            ctx.font = 'bold 15px Segoe UI, Arial';
+            ctx.fillStyle = '#111'; ctx.font = 'bold 15px Segoe UI, Arial';
             ctx.fillText(label, xCenter - 32, y - 18);
         }
 
         function drawBatteryV(ctx, x, yCenter, plusOnTop, label) {
-            // Dos celdas en serie como en el esquema original
             const offsets = [-14, -5, 5, 14];
             ctx.strokeStyle = '#000';
             offsets.forEach((dy, idx) => {
                 const isLong = plusOnTop ? (idx % 2 === 0) : (idx % 2 === 1);
                 ctx.lineWidth = isLong ? 2.5 : 4.5;
                 const halfW = isLong ? 18 : 10;
-                ctx.beginPath();
-                ctx.moveTo(x - halfW, yCenter + dy);
-                ctx.lineTo(x + halfW, yCenter + dy);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - halfW, yCenter + dy); ctx.lineTo(x + halfW, yCenter + dy); ctx.stroke();
             });
 
-            ctx.fillStyle = '#000';
-            ctx.font = 'bold 16px Arial';
-            if (plusOnTop) {
-                ctx.fillText('+', x - 28, yCenter - 12);
-                ctx.fillText('−', x - 28, yCenter + 22);
-            } else {
-                ctx.fillText('−', x - 28, yCenter - 12);
-                ctx.fillText('+', x - 28, yCenter + 22);
-            }
-
+            ctx.fillStyle = '#000'; ctx.font = 'bold 16px Arial';
+            if (plusOnTop) { ctx.fillText('+', x - 28, yCenter - 12); ctx.fillText('−', x - 28, yCenter + 22); }
+            else { ctx.fillText('−', x - 28, yCenter - 12); ctx.fillText('+', x - 28, yCenter + 22); }
             ctx.font = 'bold 15px Segoe UI, Arial';
             ctx.fillText(label, x + 24, yCenter + 5);
         }
 
         function drawCurrentArrow(ctx, x1, y1, x2, y2, text, textPos) {
-            ctx.strokeStyle = '#c0392b';
-            ctx.fillStyle = '#c0392b';
-            ctx.lineWidth = 2.5;
-            const head = 9;
-            const angle = Math.atan2(y2 - y1, x2 - x1);
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = '#c0392b'; ctx.fillStyle = '#c0392b'; ctx.lineWidth = 2.5;
+            const head = 9, angle = Math.atan2(y2 - y1, x2 - x1);
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
             ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
             ctx.moveTo(x2, y2);
             ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
             ctx.stroke();
 
-            ctx.fillStyle = '#111';
-            ctx.font = 'bold 15px Segoe UI, Arial';
+            ctx.fillStyle = '#111'; ctx.font = 'bold 15px Segoe UI, Arial';
             ctx.fillText(text, textPos.x, textPos.y);
         }
 
         function drawMovingDots(ctx, points, current, phase) {
             if (Math.abs(current) < 0.02) return;
-            // Calcular longitud total de polilínea
-            let segs = [];
-            let totalLen = 0;
+            let segs = [], totalLen = 0;
             for (let i = 0; i < points.length - 1; i++) {
-                const dx = points[i + 1].x - points[i].x;
-                const dy = points[i + 1].y - points[i].y;
-                const len = Math.hypot(dx, dy);
+                const len = Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y);
                 segs.push({ p1: points[i], p2: points[i + 1], len });
                 totalLen += len;
             }
-
-            const spacing = 45;
-            const dir = current >= 0 ? 1 : -1;
+            const spacing = 45, dir = current >= 0 ? 1 : -1;
             const offset = ((phase * dir * Math.min(Math.abs(current), 5) * 28) % spacing + spacing) % spacing;
 
             ctx.fillStyle = current >= 0 ? '#e67e22' : '#8e44ad';
@@ -1722,10 +1518,8 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
                 for (let s of segs) {
                     if (d <= acc + s.len) {
                         const t = (d - acc) / s.len;
-                        const px = s.p1.x + (s.p2.x - s.p1.x) * t;
-                        const py = s.p1.y + (s.p2.y - s.p1.y) * t;
                         ctx.beginPath();
-                        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+                        ctx.arc(s.p1.x + (s.p2.x - s.p1.x) * t, s.p1.y + (s.p2.y - s.p1.y) * t, 4.2, 0, Math.PI * 2);
                         ctx.fill();
                         break;
                     }
@@ -1738,108 +1532,58 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
             if (!lastCTime) lastCTime = time;
             const dt = (time - lastCTime) / 1000;
             lastCTime = time;
-
-            if (animRunning) {
-                animPhase += dt;
-            }
+            if (animRunning) animPhase += dt;
 
             const res = solveCircuit();
             cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
 
-            // Coordenadas principales
-            const xL = 130;
-            const xM = 390;
-            const xR = 650;
-            const yT = 70;
-            const yB = 365;
+            const xL = 130, xM = 390, xR = 650, yT = 70, yB = 365;
+            cCtx.strokeStyle = '#111'; cCtx.lineWidth = 3;
 
-            // Cables base
-            cCtx.strokeStyle = '#111';
-            cCtx.lineWidth = 3;
-
-            // Rama izquierda (segmentos alrededor de R1 y V1)
             cCtx.beginPath();
-            cCtx.moveTo(xM, yB);
-            cCtx.lineTo(xL, yB);
-            cCtx.lineTo(xL, 315); // abajo V1
-            cCtx.moveTo(xL, 285); // arriba V1
-            cCtx.lineTo(xL, 210); // abajo R1
-            cCtx.moveTo(xL, 140); // arriba R1
-            cCtx.lineTo(xL, yT);
-            cCtx.lineTo(xM, yT);
+            cCtx.moveTo(xM, yB); cCtx.lineTo(xL, yB); cCtx.lineTo(xL, 315);
+            cCtx.moveTo(xL, 285); cCtx.lineTo(xL, 210);
+            cCtx.moveTo(xL, 140); cCtx.lineTo(xL, yT); cCtx.lineTo(xM, yT);
             cCtx.stroke();
 
-            // Rama central (segmentos alrededor de R2)
             cCtx.beginPath();
-            cCtx.moveTo(xM, yB);
-            cCtx.lineTo(xM, 260);
-            cCtx.moveTo(xM, 190);
-            cCtx.lineTo(xM, yT);
+            cCtx.moveTo(xM, yB); cCtx.lineTo(xM, 260);
+            cCtx.moveTo(xM, 190); cCtx.lineTo(xM, yT);
             cCtx.stroke();
 
-            // Rama derecha (segmentos alrededor de V2 y R3)
             cCtx.beginPath();
-            cCtx.moveTo(xM, yT);
-            cCtx.lineTo(xR, yT);
-            cCtx.lineTo(xR, 215); // arriba V2
-            cCtx.moveTo(xR, 245); // abajo V2
-            cCtx.lineTo(xR, yB);
-            cCtx.lineTo(575, yB); // derecha R3
-            cCtx.moveTo(505, yB); // izquierda R3
-            cCtx.lineTo(xM, yB);
+            cCtx.moveTo(xM, yT); cCtx.lineTo(xR, yT); cCtx.lineTo(xR, 215);
+            cCtx.moveTo(xR, 245); cCtx.lineTo(xR, yB); cCtx.lineTo(575, yB);
+            cCtx.moveTo(505, yB); cCtx.lineTo(xM, yB);
             cCtx.stroke();
 
-            // Puntos de nodos A y B
             cCtx.fillStyle = '#1a5276';
             [yT, yB].forEach((ny, idx) => {
-                cCtx.beginPath();
-                cCtx.arc(xM, ny, 5.5, 0, Math.PI * 2);
-                cCtx.fill();
+                cCtx.beginPath(); cCtx.arc(xM, ny, 5.5, 0, Math.PI * 2); cCtx.fill();
                 cCtx.font = 'bold 13px Segoe UI';
                 cCtx.fillText(idx === 0 ? 'Nodo A' : 'Nodo B', xM - 22, idx === 0 ? ny - 12 : ny + 22);
             });
 
-            // Cargas animadas por rama
-            drawMovingDots(cCtx, [
-                { x: xM, y: yB }, { x: xL, y: yB }, { x: xL, y: yT }, { x: xM, y: yT }
-            ], cParams.I1, animPhase);
+            drawMovingDots(cCtx, [{ x: xM, y: yB }, { x: xL, y: yB }, { x: xL, y: yT }, { x: xM, y: yT }], cParams.I1, animPhase);
+            drawMovingDots(cCtx, [{ x: xM, y: yB }, { x: xM, y: yT }], res.I2, animPhase);
+            drawMovingDots(cCtx, [{ x: xM, y: yT }, { x: xR, y: yT }, { x: xR, y: yB }, { x: xM, y: yB }], res.I3, animPhase);
 
-            drawMovingDots(cCtx, [
-                { x: xM, y: yB }, { x: xM, y: yT }
-            ], res.I2, animPhase);
-
-            drawMovingDots(cCtx, [
-                { x: xM, y: yT }, { x: xR, y: yT }, { x: xR, y: yB }, { x: xM, y: yB }
-            ], res.I3, animPhase);
-
-            // Componentes
             drawResistorV(cCtx, xL, 175, 70, `R₁ = ${cParams.R1} Ω`);
             drawBatteryV(cCtx, xL, 300, true, `V₁ = ${res.V1.toFixed(1)} V`);
-
             drawResistorV(cCtx, xM, 225, 70, `R₂ = ${cParams.R2} Ω`);
-
             drawBatteryV(cCtx, xR, 230, false, `V₂ = ${cParams.V2} V`);
             drawResistorH(cCtx, 540, yB, 70, `R₃ = ${cParams.R3} Ω`);
 
-            // Flechas de corriente
             drawCurrentArrow(cCtx, 220, yT - 15, 290, yT - 15, `I₁ = ${cParams.I1.toFixed(1)} A`, { x: 215, y: yT - 25 });
+            if (res.I2 >= 0) drawCurrentArrow(cCtx, xM + 16, 155, xM + 16, 95, `I₂ = ${res.I2.toFixed(2)} A`, { x: xM + 26, y: 130 });
+            else drawCurrentArrow(cCtx, xM + 16, 95, xM + 16, 155, `I₂ = ${res.I2.toFixed(2)} A`, { x: xM + 26, y: 130 });
 
-            if (res.I2 >= 0) {
-                drawCurrentArrow(cCtx, xM + 16, 155, xM + 16, 95, `I₂ = ${res.I2.toFixed(2)} A`, { x: xM + 26, y: 130 });
-            } else {
-                drawCurrentArrow(cCtx, xM + 16, 95, xM + 16, 155, `I₂ = ${res.I2.toFixed(2)} A`, { x: xM + 26, y: 130 });
-            }
-
-            if (res.I3 >= 0) {
-                drawCurrentArrow(cCtx, 485, yT - 15, 555, yT - 15, `I₃ = ${res.I3.toFixed(2)} A`, { x: 485, y: yT - 25 });
-            } else {
-                drawCurrentArrow(cCtx, 555, yT - 15, 485, yT - 15, `I₃ = ${res.I3.toFixed(2)} A`, { x: 485, y: yT - 25 });
-            }
+            if (res.I3 >= 0) drawCurrentArrow(cCtx, 485, yT - 15, 555, yT - 15, `I₃ = ${res.I3.toFixed(2)} A`, { x: 485, y: yT - 25 });
+            else drawCurrentArrow(cCtx, 555, yT - 15, 485, yT - 15, `I₃ = ${res.I3.toFixed(2)} A`, { x: 485, y: yT - 25 });
 
             requestAnimationFrame(drawCircuit);
         }
 
-        // --- INIT ---
         renderCStep();
         updateCircuitParams();
         requestAnimationFrame(drawCircuit);
@@ -1848,8 +1592,835 @@ elif modulo_elegido == "🔌 Circuitos Eléctricos (Kirchhoff)":
 </html>
 """
 
-    components.html(
-        html_circuitos,
-        height=1150,
-        scrolling=True
+    components.html(html_circuitos, height=1150, scrolling=True)
+
+# ==========================================================
+# MÓDULO 3: CORRIENTE ALTERNA (ANTIRRESONANCIA RLC)
+# ==========================================================
+elif modulo_elegido == "〰️ Corriente Alterna (Antirresonancia)":
+
+    st.markdown(
+        """
+        Análisis fasorial y en función de la frecuencia angular $\omega$ de un circuito serie-paralelo $R\text{-}(L\parallel C)$.
+        Explore el comportamiento en baja frecuencia ($\omega \to 0$), alta frecuencia ($\omega \to \infty$) y antirresonancia ($\omega^2 = 1/LC$) o siga la resolución paso a paso.
+        """
     )
+
+    html_alterna = """
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --panel-bg: #ffffff;
+            --text-color: #333333;
+            --primary: #1a5276;
+            --secondary: #2980b9;
+            --accent: #e67e22;
+            --danger: #c0392b;
+            --success: #27ae60;
+            --border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tab-container { width: 100%; max-width: 1250px; margin-bottom: 20px; }
+        .tabs { display: flex; gap: 5px; border-bottom: 2px solid var(--secondary); flex-wrap: wrap; }
+        .tab-btn {
+            background-color: #e1e8ed; color: var(--text-color);
+            border: none; padding: 12px 24px; font-size: 16px; font-weight: bold;
+            cursor: pointer; border-radius: 8px 8px 0 0;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { background-color: #d1d8dd; }
+        .tab-btn.active { background-color: var(--secondary); color: white; }
+        
+        .tab-content { display: none; padding: 20px 0; }
+        .tab-content.active { display: flex; }
+
+        .sim-layout {
+            display: flex; flex-direction: row; gap: 20px; width: 100%;
+            justify-content: center; flex-wrap: wrap;
+        }
+
+        .left-col { display: flex; flex-direction: column; gap: 15px; flex: 1; max-width: 780px; }
+        .right-col { display: flex; flex-direction: column; gap: 15px; width: 460px; }
+
+        canvas {
+            background-color: #fff; border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #ddd; width: 100%;
+        }
+
+        .panel {
+            background: var(--panel-bg); padding: 20px; border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 12px;
+        }
+
+        .panel h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 5px; font-size: 1.2em; }
+
+        .control-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+        .control-group label { font-weight: bold; font-size: 0.9em; display: flex; justify-content: space-between; }
+        .control-group input[type="range"] { padding: 3px; cursor: pointer; }
+        .control-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .control-row > div { flex: 1; min-width: 165px; }
+
+        .btn-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+        button.action-btn {
+            background-color: var(--secondary); color: white; border: none;
+            padding: 9px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1;
+            font-size: 0.9em; transition: background-color 0.2s; min-width: 120px;
+        }
+        button.action-btn:hover:not(:disabled) { background-color: var(--primary); }
+        button.action-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        button.preset-btn { background-color: #16a085; }
+        button.preset-btn:hover { background-color: #117864; }
+        button.anti-btn { background-color: #c0392b; }
+        button.anti-btn:hover { background-color: #922b21; }
+
+        .status-badge {
+            display: inline-block; padding: 5px 10px; border-radius: 4px;
+            color: white; font-weight: bold; text-transform: uppercase; font-size: 0.82em;
+            background-color: var(--primary); text-align: center;
+        }
+
+        .math-block {
+            background: #1a252c; 
+            color: #ecf0f1;
+            padding: 15px; 
+            border-left: 5px solid var(--accent);
+            border-radius: 6px; 
+            font-family: "Courier New", Courier, monospace; 
+            font-size: 0.92em; 
+            line-height: 1.65;
+        }
+        .math-block b { color: #66fcf1; }
+        .highlight { font-weight: bold; color: #ff6b81; }
+        .force-highlight { font-weight: bold; color: #2ed573; }
+        .warn-highlight { font-weight: bold; color: #f1c40f; }
+
+        .theory-content { background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; line-height: 1.6; font-size: 1.05em; }
+        .theory-content h3 { color: var(--secondary); border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .theory-content ul { padding-left: 20px; }
+
+        .step-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #eee; padding-bottom: 12px; margin-bottom: 15px;
+            flex-wrap: wrap; gap: 10px;
+        }
+        .step-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+        .step-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #e1e8ed; color: #333; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; border: 2px solid transparent;
+            transition: all 0.2s; font-size: 0.9em;
+        }
+        .step-dot:hover { background: #d0d7de; }
+        .step-dot.active { background: var(--secondary); color: white; border-color: var(--primary); transform: scale(1.1); }
+        .step-dot.completed { background: #d4efdf; color: var(--success); border-color: var(--success); }
+
+        .formula-box {
+            background: #1a252c; color: #ffffff;
+            padding: 18px; border-radius: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.01em; line-height: 1.7;
+            margin: 15px 0; border-left: 5px solid #66fcf1;
+        }
+        .formula-box span.var { color: #66fcf1; font-weight: bold; }
+        .formula-box span.res { color: #2ed573; font-weight: bold; font-size: 1.08em; }
+        .formula-box span.warn { color: #f1c40f; font-weight: bold; }
+
+        .pedagogical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 15px; }
+        .tip-box { background: #fef9e7; border-left: 5px solid #f1c40f; padding: 15px; border-radius: 6px; font-size: 0.95em; }
+        .tip-box h4 { margin: 0 0 8px 0; color: #b7950b; }
+        .reminder-box { background: #ebf5fb; border-left: 5px solid #2980b9; padding: 15px; border-radius: 6px; font-size: 0.95em; }
+        .reminder-box h4 { margin: 0 0 8px 0; color: #1a5276; }
+        .caution-box { background: #fdedec; border-left: 5px solid #e74c3c; padding: 15px; border-radius: 6px; font-size: 0.95em; margin-top: 15px; }
+        .caution-box h4 { margin: 0 0 8px 0; color: #922b21; }
+    </style>
+</head>
+<body>
+
+    <div class="tab-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTabAC(event, 'simAC')">Simulación Interactiva</button>
+            <button class="tab-btn" onclick="openTabAC(event, 'pasosAC')">Resolución Paso a Paso</button>
+            <button class="tab-btn" onclick="openTabAC(event, 'teoriaAC')">Resumen Teórico</button>
+        </div>
+
+        <!-- PESTAÑA 1: SIMULACIÓN INTERACTIVA -->
+        <div id="simAC" class="tab-content active sim-layout">
+            <div class="left-col">
+                <canvas id="acCanvas" width="780" height="470"></canvas>
+
+                <div class="panel">
+                    <h2>Controles de Frecuencia y Componentes</h2>
+                    <div class="control-group">
+                        <label>Frecuencia angular (ω): <span id="wVal">3000 rad/s</span></label>
+                        <input type="range" id="wSlider" min="100" max="20000" step="10" value="3000">
+                    </div>
+
+                    <div class="btn-row">
+                        <button class="action-btn preset-btn" onclick="setPresetW(150)">ω → 0 (Baja Frec.)</button>
+                        <button class="action-btn anti-btn" onclick="setPresetW('anti')">ω = ω₀ (Antirresonancia)</button>
+                        <button class="action-btn preset-btn" onclick="setPresetW(20000)">ω → ∞ (Alta Frec.)</button>
+                    </div>
+
+                    <div class="control-row" style="margin-top: 8px;">
+                        <div class="control-group">
+                            <label>Resistencia R: <span id="acRVal">100 Ω</span></label>
+                            <input type="range" id="acRSlider" min="20" max="250" step="10" value="100">
+                        </div>
+                        <div class="control-group">
+                            <label>Capacitor C: <span id="acCVal">2.0 µF</span></label>
+                            <input type="range" id="acCSlider" min="0.5" max="10.0" step="0.5" value="2.0">
+                        </div>
+                        <div class="control-group">
+                            <label>Inductor L: <span id="acLVal">10 mH</span></label>
+                            <input type="range" id="acLSlider" min="2" max="40" step="1" value="10">
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button id="btnAcPlay" class="action-btn">Pausar Ondas</button>
+                        <button id="btnAcReset" class="action-btn" style="background-color:#7f8c8d;">Restaurar Datos del Ejercicio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="panel" style="flex-grow: 1;">
+                    <h2>Análisis Fasorial en Función de ω</h2>
+                    <div style="display:flex; justify-content: space-between; align-items: center;">
+                        <span>Régimen del circuito:</span>
+                        <span id="acRegimeBadge" class="status-badge">INDUCTIVO</span>
+                    </div>
+                    <div class="math-block" id="acMathDetails"></div>
+                    <div id="acExplanation" style="font-size: 0.9em; color: #333; margin-top: 5px; background: #fef9e7; padding: 12px; border-radius: 5px; border-left: 4px solid var(--accent); font-weight: bold;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: RESOLUCIÓN PASO A PASO -->
+        <div id="pasosAC" class="tab-content">
+            <div class="theory-content">
+                <div class="step-header">
+                    <div>
+                        <span id="acStepBadge" class="status-badge" style="background-color: var(--secondary);">Paso 1 de 7</span>
+                        <h2 id="acStepTitle" style="margin: 8px 0 0 0; color: var(--primary);">Título del paso</h2>
+                    </div>
+                    <div class="step-dots" id="acStepDotsContainer"></div>
+                </div>
+
+                <div id="acStepBody"></div>
+
+                <div class="btn-row" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <button id="btnAcPrevStep" class="action-btn" style="background-color: #7f8c8d;" onclick="changeAcStep(-1)">⬅ Paso Anterior</button>
+                    <button id="btnAcNextStep" class="action-btn" onclick="changeAcStep(1)">Paso Siguiente ➡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 3: RESUMEN TEÓRICO -->
+        <div id="teoriaAC" class="tab-content">
+            <div class="theory-content">
+                <h2>Resumen Teórico: Impedancia Compleja y Antirresonancia</h2>
+
+                <h3>1. Impedancias de Elementos Pasivos en Régimen Senoidal</h3>
+                <p>Trabajando en el dominio fasorial con excitación senoidal de frecuencia angular <b>ω = 2πf</b> (usando la unidad imaginaria <b>j</b>):</p>
+                <ul>
+                    <li><b>Resistor (R):</b> <b>Z<sub>R</sub> = R</b> (no depende de ω; tensión y corriente en fase).</li>
+                    <li><b>Inductor (L):</b> <b>Z<sub>L</sub> = j · ω · L</b> (reactancia inductiva X<sub>L</sub> = ωL; la tensión adelanta 90° a la corriente).</li>
+                    <li><b>Capacitor (C):</b> <b>Z<sub>C</sub> = 1 / (j · ω · C) = - j / (ω · C)</b> (reactancia capacitiva X<sub>C</sub> = 1/(ωC); la corriente adelanta 90° a la tensión).</li>
+                </ul>
+
+                <h3>2. Asociación Serie y Paralelo de Impedancias</h3>
+                <p>Las impedancias complejas obedecen exactamente las mismas reglas algebraicas que los resistores en corriente continua:</p>
+                <ul>
+                    <li><b>En Serie:</b> <b>Z<sub>eq</sub> = Z<sub>1</sub> + Z<sub>2</sub></b></li>
+                    <li><b>En Paralelo:</b> <b>1 / Z<sub>eq</sub> = 1 / Z<sub>1</sub> + 1 / Z<sub>2</sub></b></li>
+                </ul>
+
+                <h3>3. Desfasaje (φ) entre Tensión y Corriente</h3>
+                <p>Expresando la impedancia total en forma binómica <b>Z<sub>total</sub> = R<sub>eq</sub> + j · X<sub>eq</sub></b>:</p>
+                <p><b>tan(φ) = X<sub>eq</sub> / R<sub>eq</sub></b></p>
+                <ul>
+                    <li>Si <b>X<sub>eq</sub> &gt; 0</b> (φ &gt; 0): circuito <b>inductivo</b> (la corriente atrasa respecto de la tensión).</li>
+                    <li>Si <b>X<sub>eq</sub> &lt; 0</b> (φ &lt; 0): circuito <b>capacitivo</b> (la corriente adelanta respecto de la tensión).</li>
+                </ul>
+
+                <h3>4. Antirresonancia (Resonancia Paralelo)</h3>
+                <p>Cuando un inductor y un capacitor ideales se conectan en paralelo, a la frecuencia <b>ω<sub>0</sub> = 1 / √(LC)</b> sus reactancias se igualan en magnitud (<b>ω<sub>0</sub>L = 1/(ω<sub>0</sub>C)</b>). Como sus corrientes están desfasadas 180° entre sí, se cancelan mutuamente en los nodos externos A y B: el conjunto paralelo presenta <b>impedancia infinita</b> y bloquea el paso de corriente desde la fuente (actuando como un <b>filtro rechaza-banda</b>).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTabAC(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].className = tablinks[i].className.replace(" active", "");
+            document.getElementById(tabName).style.display = "flex";
+            evt.currentTarget.className += " active";
+        }
+
+        // --- RESOLUCIÓN PASO A PASO ---
+        const acStepsData = [
+            {
+                title: "Datos en Sistema Internacional e Impedancias Elementales",
+                content: `
+                    <p>Convertimos los datos de la figura al <b>Sistema Internacional (SI)</b> y escribimos la impedancia compleja de cada elemento en función de la frecuencia angular <b>ω</b>:</p>
+                    <div class="formula-box">
+                        • <span class="var">Resistencia:</span> R = <b>100 Ω</b>  ⇒  <b>Z_R = R = 100 Ω</b><br>
+                        • <span class="var">Capacitor:</span> C = 2 µF = <b>2 × 10⁻⁶ F</b>  ⇒  <b>Z_C = 1 / (j·ω·C) = - j / (ω·C)</b><br>
+                        • <span class="var">Inductor:</span> L = 10 mH = 10 × 10⁻³ H = <b>0,01 H</b>  ⇒  <b>Z_L = j·ω·L</b><br>
+                        • <span class="var">Fuente alterna:</span> ε(t) = ε₀ · sen(ω·t)  <i>(fasor de referencia: ε̃ = ε₀ ∠ 0°)</i>
+                    </div>
+                    <div class="pedagogical-grid">
+                        <div class="tip-box">
+                            <h4>💡 Tip Pedagógico</h4>
+                            Identifica la topología antes de operar: el resistor <b>R</b> está en <b>serie</b> con la fuente, mientras que el capacitor <b>C</b> y el inductor <b>L</b> están conectados entre los mismos nodos <b>A y B</b>, es decir, en <b>paralelo</b>.
+                        </div>
+                        <div class="reminder-box">
+                            <h4>📘 Recordatorio Teórico</h4>
+                            Recuerda que <b>1 / j = - j</b> (porque j² = -1). Usar esta identidad desde el inicio evita fracciones complejas anidadas.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Paso 1: Impedancia Equivalente del Paralelo LC (Z_AB)",
+                content: `
+                    <p>Calculamos la impedancia equivalente <b>Z_AB(ω)</b> entre los nodos A y B asociando <b>Z_C</b> y <b>Z_L</b> en paralelo:</p>
+                    <div class="formula-box">
+                        &nbsp;&nbsp;&nbsp;1 / Z_AB = 1 / Z_L + 1 / Z_C<br>
+                        &nbsp;&nbsp;&nbsp;1 / Z_AB = 1 / (j·ω·L) + j·ω·C = - j / (ω·L) + j·ω·C<br>
+                        &nbsp;&nbsp;&nbsp;1 / Z_AB = j · ( ω·C - 1 / (ω·L) ) = j · ( (ω²·L·C - 1) / (ω·L) )<br><br>
+                        Invirtiendo ambos miembros:<br>
+                        &nbsp;&nbsp;&nbsp;Z_AB(ω) = (ω·L) / [ j · (ω²·L·C - 1) ] = - j · (ω·L) / (ω²·L·C - 1)<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">Z_AB(ω) = j · (ω·L) / (1 - ω²·L·C)</span>
+                    </div>
+                    <div class="reminder-box">
+                        <h4>📘 Verificación Dimensional y Numérica</h4>
+                        Con <b>L = 0,01 H</b> y <b>C = 2×10⁻⁶ F</b>, el producto vale <b>L·C = 2 × 10⁻⁸ s²</b>.<br>
+                        Sustituyendo los valores del ejercicio: <b>Z_AB(ω) = j · (0,01·ω) / (1 - 2×10⁻⁸·ω²) [Ω]</b>.
+                    </div>
+                `
+            },
+            {
+                title: "Paso 2: Impedancia Total del Circuito Z_total(ω)",
+                content: `
+                    <p>Como el resistor <b>R</b> está en serie con el bloque paralelo <b>AB</b>, sumamos ambas impedancias:</p>
+                    <div class="formula-box">
+                        <span class="var">Forma Binómica (Parte Real + Parte Imaginaria):</span><br>
+                        &nbsp;&nbsp;&nbsp;Z_total(ω) = R + Z_AB(ω)<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">Z_total(ω) = R + j · [ ω·L / (1 - ω²·L·C) ]</span><br><br>
+                        Con los datos numéricos:<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">Z_total(ω) = 100 + j · [ 0,01·ω / (1 - 2×10⁻⁸·ω²) ]  [Ω]</span><br><br>
+                        <span class="var">Módulo de la Impedancia Total:</span><br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">|Z_total(ω)| = √[ R² + ( ω·L / (1 - ω²·L·C) )² ]</span>
+                    </div>
+                    <div class="tip-box">
+                        <h4>💡 Tip Pedagógico</h4>
+                        Observa que la parte real de <b>Z_total(ω)</b> es constante e igual a <b>R = 100 Ω</b>, mientras que toda la dependencia con la frecuencia <b>ω</b> queda concentrada en la reactancia equivalente <b>X_eq(ω) = ω·L / (1 - ω²·L·C)</b>.
+                    </div>
+                `
+            },
+            {
+                title: "Paso 3: Corriente Entregada por la Fuente y Desfasaje φ(ω)",
+                content: `
+                    <p>Aplicamos la Ley de Ohm fasorial <b>Ĩ = ε̃ / Z_total</b> para obtener la amplitud de la corriente y el ángulo de desfasaje:</p>
+                    <div class="formula-box">
+                        1. <span class="var">Amplitud de la corriente entregada por la fuente:</span><br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">I₀(ω) = ε₀ / |Z_total(ω)| = ε₀ / √[ R² + ( ω·L / (1 - ω²·L·C) )² ]</span><br><br>
+                        2. <span class="var">Desfasaje φ(ω) entre tensión ε(t) y corriente i(t):</span><br>
+                        &nbsp;&nbsp;&nbsp;tan φ(ω) = Im(Z_total) / Re(Z_total) = X_eq(ω) / R<br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">φ(ω) = arctan[ ω·L / ( R · (1 - ω²·L·C) ) ]</span><br>
+                        &nbsp;&nbsp;&nbsp;Con datos: <span class="res">φ(ω) = arctan[ 10⁻⁴·ω / (1 - 2×10⁻⁸·ω²) ]</span><br><br>
+                        3. <span class="var">Expresión temporal de la corriente:</span><br>
+                        &nbsp;&nbsp;&nbsp;Si ε(t) = ε₀·sen(ω·t)  ⇒  <span class="res">i(t) = I₀(ω)·sen(ω·t - φ(ω))</span>
+                    </div>
+                    <div class="reminder-box">
+                        <h4>📘 Interpretación del signo de φ(ω)</h4>
+                        • Para <b>ω &lt; ω₀</b> (1 - ω²LC &gt; 0): <b>φ &gt; 0</b> ⇒ carácter <b>inductivo</b> (la corriente atrasa respecto a la fuente).<br>
+                        • Para <b>ω &gt; ω₀</b> (1 - ω²LC &lt; 0): <b>φ &lt; 0</b> ⇒ carácter <b>capacitivo</b> (la corriente adelanta respecto a la fuente).
+                    </div>
+                `
+            },
+            {
+                title: "Paso 4: Caso Límite 1 — Cuando ω → 0 (Baja Frecuencia)",
+                content: `
+                    <p>Analizamos qué sucede físicamente y matemáticamente cuando la frecuencia angular tiende a cero (límite de corriente continua):</p>
+                    <div class="formula-box">
+                        • <span class="var">Comportamiento de L:</span> X_L = ω·L → <b>0 Ω</b> (el inductor se comporta como un <b>cortocircuito</b>).<br>
+                        • <span class="var">Comportamiento de C:</span> X_C = 1/(ω·C) → <b>∞ Ω</b> (el capacitor se comporta como un <b>circuito abierto</b>).<br>
+                        • <span class="var">Impedancia del paralelo:</span> Z_AB(ω → 0) = j·0 / (1 - 0) = <b>0 Ω</b>.<br><br>
+                        <span class="var">Resultados en ω → 0:</span><br>
+                        &nbsp;&nbsp;• <span class="res">|Z_total| → R = 100 Ω</span> (impedancia mínima del circuito)<br>
+                        &nbsp;&nbsp;• <span class="res">I₀ → ε₀ / R = ε₀ / 100</span> (corriente máxima, limitada solo por R)<br>
+                        &nbsp;&nbsp;• <span class="res">φ → 0°</span> (comportamiento puramente resistivo)
+                    </div>
+                    <div class="tip-box">
+                        <h4>💡 Tip Pedagógico</h4>
+                        A frecuencias muy bajas, toda la corriente que atraviesa R elige pasar libremente por la rama del inductor L (camino de resistencia casi nula), puenteando al capacitor C.
+                    </div>
+                `
+            },
+            {
+                title: "Paso 5: Caso Límite 2 — Cuando ω → ∞ (Muy Alta Frecuencia)",
+                content: `
+                    <p>Analizamos ahora el extremo opuesto, cuando la frecuencia angular tiende a infinito:</p>
+                    <div class="formula-box">
+                        • <span class="var">Comportamiento de C:</span> X_C = 1/(ω·C) → <b>0 Ω</b> (el capacitor se comporta como un <b>cortocircuito</b>).<br>
+                        • <span class="var">Comportamiento de L:</span> X_L = ω·L → <b>∞ Ω</b> (el inductor se comporta como un <b>circuito abierto</b>).<br>
+                        • <span class="var">Impedancia del paralelo:</span> Z_AB(ω → ∞) ≈ j·(ω·L) / (-ω²·L·C) = -j / (ω·C) → <b>0 Ω</b>.<br><br>
+                        <span class="var">Resultados en ω → ∞:</span><br>
+                        &nbsp;&nbsp;• <span class="res">|Z_total| → R = 100 Ω</span> (nuevamente impedancia mínima)<br>
+                        &nbsp;&nbsp;• <span class="res">I₀ → ε₀ / R = ε₀ / 100</span> (corriente máxima, limitada solo por R)<br>
+                        &nbsp;&nbsp;• <span class="res">φ → 0°</span> (comportamiento puramente resistivo)
+                    </div>
+                    <div class="reminder-box">
+                        <h4>📘 Simetría Física entre ω → 0 y ω → ∞</h4>
+                        En ambos extremos de frecuencia, uno de los dos elementos reactivos cortocircuita los nodos A y B (L en baja frecuencia; C en alta frecuencia), dejando únicamente a <b>R = 100 Ω</b> conectado a la fuente.
+                    </div>
+                `
+            },
+            {
+                title: "Paso 6: Antirresonancia (ω² = 1 / LC) y Resumen Final",
+                content: `
+                    <p>Evaluamos la condición crítica de <b>antirresonancia</b> (resonancia paralelo) cuando <b>ω² = 1 / (L·C)</b>:</p>
+                    <div class="formula-box">
+                        • <span class="var">Frecuencia de antirresonancia (ω₀):</span><br>
+                        &nbsp;&nbsp;&nbsp;ω₀ = 1 / √(L·C) = 1 / √(2 × 10⁻⁸ s²) = <span class="res">7071,07 rad/s</span>  <i>(f₀ ≈ 1125,4 Hz)</i><br><br>
+                        • <span class="var">Impedancia del tanque paralelo Z_AB:</span><br>
+                        &nbsp;&nbsp;&nbsp;Como 1 - ω₀²·L·C = 0  ⇒  <span class="res">|Z_AB| → ∞</span> (se comporta como un <b>circuito abierto ideal</b>)<br><br>
+                        • <span class="var">Impedancia Total y Corriente de la Fuente:</span><br>
+                        &nbsp;&nbsp;&nbsp;<span class="res">|Z_total(ω₀)| → ∞</span>   ⇒   <span class="res">I₀(ω₀) = 0 A</span>
+                    </div>
+                    <div class="caution-box">
+                        <h4>⚠️ ¿Qué ocurre físicamente dentro del tanque LC en antirresonancia?</h4>
+                        Aunque la corriente entregada por la fuente es <b>cero (I₀ = 0)</b>, dentro de la malla cerrada formada por L y C <b>sí circula corriente</b>: la energía oscila continuamente entre el campo magnético de L y el campo eléctrico de C con corrientes iguales y opuestas (I_L = -I_C), cancelándose en los nodos A y B. Por eso este circuito se usa como <b>filtro rechaza-banda</b> (trampa de onda).
+                    </div>
+                `
+            }
+        ];
+
+        let currentAcStep = 0;
+
+        function renderAcStep() {
+            const step = acStepsData[currentAcStep];
+            document.getElementById('acStepBadge').innerText = `Paso ${currentAcStep + 1} de ${acStepsData.length}`;
+            document.getElementById('acStepTitle').innerText = step.title;
+            document.getElementById('acStepBody').innerHTML = step.content;
+
+            document.getElementById('btnAcPrevStep').disabled = (currentAcStep === 0);
+            const btnNext = document.getElementById('btnAcNextStep');
+            if (currentAcStep === acStepsData.length - 1) {
+                btnNext.innerText = "✔ Finalizado";
+                btnNext.disabled = true;
+            } else {
+                btnNext.innerText = "Paso Siguiente ➡";
+                btnNext.disabled = false;
+            }
+
+            const dotsContainer = document.getElementById('acStepDotsContainer');
+            dotsContainer.innerHTML = '';
+            acStepsData.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'step-dot' + (idx === currentAcStep ? ' active' : (idx < currentAcStep ? ' completed' : ''));
+                dot.innerText = idx + 1;
+                dot.title = `Ir al paso ${idx + 1}`;
+                dot.onclick = () => { currentAcStep = idx; renderAcStep(); };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function changeAcStep(delta) {
+            const next = currentAcStep + delta;
+            if (next >= 0 && next < acStepsData.length) {
+                currentAcStep = next;
+                renderAcStep();
+            }
+        }
+
+        // --- SIMULACIÓN INTERACTIVA AC ---
+        const acCanvas = document.getElementById('acCanvas');
+        const acCtx = acCanvas.getContext('2d');
+
+        let acParams = {
+            w: 3000,
+            R: 100,
+            C: 2e-6,
+            L: 10e-3,
+            E0: 10.0
+        };
+
+        let acAnimRunning = true;
+        let acTimePhase = 0;
+        let lastAcTime = 0;
+
+        const acUi = {
+            wSlider: document.getElementById('wSlider'), wVal: document.getElementById('wVal'),
+            rSlider: document.getElementById('acRSlider'), rVal: document.getElementById('acRVal'),
+            cSlider: document.getElementById('acCSlider'), cVal: document.getElementById('acCVal'),
+            lSlider: document.getElementById('acLSlider'), lVal: document.getElementById('acLVal'),
+            btnPlay: document.getElementById('btnAcPlay'),
+            btnReset: document.getElementById('btnAcReset'),
+            badge: document.getElementById('acRegimeBadge'),
+            mathDetails: document.getElementById('acMathDetails'),
+            explanation: document.getElementById('acExplanation')
+        };
+
+        function setPresetW(val) {
+            if (val === 'anti') {
+                const w0 = Math.round(1 / Math.sqrt(acParams.L * acParams.C));
+                acUi.wSlider.value = Math.min(20000, Math.max(100, w0));
+                acParams.w = w0;
+                acUi.wVal.innerText = `${w0} rad/s (ω₀)`;
+                updateAcUI();
+            } else {
+                acUi.wSlider.value = val;
+                updateAcParams();
+            }
+        }
+
+        function solveAcAtW(w, R, C, L, E0) {
+            const w0 = 1 / Math.sqrt(L * C);
+            const XL = w * L;
+            const XC = 1 / (w * C);
+            const denom = 1 - w * w * L * C;
+            const isAnti = Math.abs(w - w0) / w0 < 0.003;
+
+            if (isAnti || Math.abs(denom) < 1e-6) {
+                return {
+                    w0, XL, XC,
+                    Xeq: Infinity,
+                    Zmag: Infinity,
+                    I0: 0,
+                    phiRad: 0,
+                    phiDeg: 0,
+                    isAnti: true
+                };
+            }
+
+            const Xeq = (w * L) / denom;
+            const Zmag = Math.sqrt(R * R + Xeq * Xeq);
+            const I0 = E0 / Zmag;
+            const phiRad = Math.atan2(Xeq, R);
+            const phiDeg = phiRad * 180 / Math.PI;
+
+            return { w0, XL, XC, Xeq, Zmag, I0, phiRad, phiDeg, isAnti: false };
+        }
+
+        function updateAcParams() {
+            acParams.w = parseFloat(acUi.wSlider.value);
+            acParams.R = parseFloat(acUi.rSlider.value);
+            acParams.C = parseFloat(acUi.cSlider.value) * 1e-6;
+            acParams.L = parseFloat(acUi.lSlider.value) * 1e-3;
+
+            acUi.wVal.innerText = `${acParams.w.toFixed(0)} rad/s`;
+            acUi.rVal.innerText = `${acParams.R} Ω`;
+            acUi.cVal.innerText = `${(acParams.C * 1e6).toFixed(1)} µF`;
+            acUi.lVal.innerText = `${(acParams.L * 1e3).toFixed(0)} mH`;
+            updateAcUI();
+        }
+
+        acUi.wSlider.addEventListener('input', updateAcParams);
+        acUi.rSlider.addEventListener('input', updateAcParams);
+        acUi.cSlider.addEventListener('input', updateAcParams);
+        acUi.lSlider.addEventListener('input', updateAcParams);
+
+        acUi.btnPlay.addEventListener('click', () => {
+            acAnimRunning = !acAnimRunning;
+            acUi.btnPlay.innerText = acAnimRunning ? "Pausar Ondas" : "Reanudar Ondas";
+        });
+
+        acUi.btnReset.addEventListener('click', () => {
+            acUi.wSlider.value = 3000;
+            acUi.rSlider.value = 100;
+            acUi.cSlider.value = 2.0;
+            acUi.lSlider.value = 10;
+            updateAcParams();
+        });
+
+        function updateAcUI() {
+            const s = solveAcAtW(acParams.w, acParams.R, acParams.C, acParams.L, acParams.E0);
+            const ImaxLimit = acParams.E0 / acParams.R;
+
+            if (s.isAnti) {
+                acUi.badge.innerText = "ANTIRRESONANCIA (ω = ω₀)";
+                acUi.badge.style.backgroundColor = "#c0392b";
+                acUi.mathDetails.innerHTML = `
+                    <b>Frecuencia Antirresonancia (ω₀):</b> <span class="warn-highlight">${s.w0.toFixed(1)} rad/s</span><br>
+                    <b>Reactancias:</b> X_L = ${s.XL.toFixed(1)} Ω | X_C = ${s.XC.toFixed(1)} Ω<br>
+                    <b>Impedancia Paralelo (Z_AB):</b> <span class="highlight">∞ Ω (Circuito Abierto)</span><br>
+                    <b>Impedancia Total |Z_total|:</b> <span class="highlight">∞ Ω</span><br>
+                    <b>Corriente Fuente (I₀):</b> <span class="force-highlight">0.000 A</span> (con ε₀ = ${acParams.E0} V)<br>
+                    <b>Desfasaje (φ):</b> <b>Salto discontinuo +90° → -90°</b>
+                `;
+                acUi.explanation.innerHTML = `En antirresonancia (ω² = 1/LC), las reactancias inductiva y capacitiva se igualan. El tanque LC bloquea totalmente la corriente externa (I₀ = 0), mientras la energía oscila internamente entre L y C.`;
+            } else {
+                const isInd = s.Xeq > 0;
+                acUi.badge.innerText = isInd ? "INDUCTIVO (ω < ω₀)" : "CAPACITIVO (ω > ω₀)";
+                acUi.badge.style.backgroundColor = isInd ? "#2980b9" : "#8e44ad";
+
+                const signX = s.Xeq >= 0 ? "+" : "-";
+                const phaseDesc = Math.abs(s.phiDeg) < 1.5
+                    ? "En fase (≈ 0°, límite resistivo)"
+                    : (s.phiDeg > 0 ? `Corriente ATRASA ${s.phiDeg.toFixed(1)}°` : `Corriente ADELANTA ${Math.abs(s.phiDeg).toFixed(1)}°`);
+
+                acUi.mathDetails.innerHTML = `
+                    <b>Frec. Antirresonancia (ω₀):</b> <b>${s.w0.toFixed(1)} rad/s</b><br>
+                    <b>Reactancias:</b> X_L = ${s.XL.toFixed(1)} Ω | X_C = ${s.XC.toFixed(1)} Ω<br>
+                    <b>Z_total(ω):</b> <b>${acParams.R} ${signX} j·${Math.abs(s.Xeq).toFixed(1)} Ω</b><br>
+                    <b>Módulo |Z_total|:</b> <span class="warn-highlight">${s.Zmag.toFixed(1)} Ω</span><br>
+                    <b>Corriente I₀ (para ε₀=${acParams.E0}V):</b> <span class="force-highlight">${(s.I0 * 1000).toFixed(1)} mA</span> (máx: ${(ImaxLimit * 1000).toFixed(0)} mA)<br>
+                    <b>Desfasaje (φ):</b> <span class="highlight">${s.phiDeg.toFixed(1)}°</span> — <b>${phaseDesc}</b>
+                `;
+
+                if (acParams.w < 400) {
+                    acUi.explanation.innerHTML = `Régimen de baja frecuencia (ω → 0): X_L es muy pequeña, el inductor actúa casi como un cable y la corriente tiende al máximo ε₀/R = ${(ImaxLimit * 1000).toFixed(0)} mA.`;
+                } else if (acParams.w > 17000) {
+                    acUi.explanation.innerHTML = `Régimen de alta frecuencia (ω → ∞): X_C es muy pequeña, el capacitor deriva la corriente y la amplitud vuelve a tender a ε₀/R = ${(ImaxLimit * 1000).toFixed(0)} mA.`;
+                } else if (isInd) {
+                    acUi.explanation.innerHTML = `Como ω < ω₀, X_L < X_C: pasa más corriente por el inductor que por el capacitor. El circuito es inductivo y la corriente atrasa respecto de la tensión.`;
+                } else {
+                    acUi.explanation.innerHTML = `Como ω > ω₀, X_C < X_L: pasa más corriente por el capacitor que por el inductor. El circuito es capacitivo y la corriente adelanta respecto de la tensión.`;
+                }
+            }
+        }
+
+        function drawAcScene(time) {
+            if (!lastAcTime) lastAcTime = time;
+            const dt = (time - lastAcTime) / 1000;
+            lastAcTime = time;
+            if (acAnimRunning) acTimePhase += dt * 3.2;
+
+            const s = solveAcAtW(acParams.w, acParams.R, acParams.C, acParams.L, acParams.E0);
+            acCtx.clearRect(0, 0, acCanvas.width, acCanvas.height);
+
+            // --- PANEL SUPERIOR IZQUIERDO: ESQUEMA DEL CIRCUITO ---
+            acCtx.fillStyle = '#1a5276';
+            acCtx.font = 'bold 14px Segoe UI, Arial';
+            acCtx.fillText('1. Circuito R - (L || C)', 20, 24);
+
+            const xSrc = 65, xNode = 235, xInd = 335, yTop = 65, yBot = 195;
+            acCtx.strokeStyle = '#111'; acCtx.lineWidth = 2.5;
+
+            // Cables
+            acCtx.beginPath();
+            acCtx.moveTo(xSrc, yTop + 26); acCtx.lineTo(xSrc, yTop); acCtx.lineTo(115, yTop);
+            acCtx.moveTo(175, yTop); acCtx.lineTo(xInd, yTop); acCtx.lineTo(xInd, 102);
+            acCtx.moveTo(xInd, 158); acCtx.lineTo(xInd, yBot); acCtx.lineTo(xSrc, yBot); acCtx.lineTo(xSrc, yBot - 26);
+            acCtx.moveTo(xNode, yTop); acCtx.lineTo(xNode, 118);
+            acCtx.moveTo(xNode, 138); acCtx.lineTo(xNode, yBot);
+            acCtx.stroke();
+
+            // Fuente AC
+            const cySrc = (yTop + yBot) / 2;
+            acCtx.beginPath(); acCtx.arc(xSrc, cySrc, 22, 0, Math.PI * 2); acCtx.stroke();
+            acCtx.beginPath();
+            for (let dx = -12; dx <= 12; dx++) {
+                const sy = cySrc - Math.sin((dx / 12) * Math.PI) * 7;
+                if (dx === -12) acCtx.moveTo(xSrc + dx, sy);
+                else acCtx.lineTo(xSrc + dx, sy);
+            }
+            acCtx.stroke();
+            acCtx.fillStyle = '#111'; acCtx.font = 'bold 14px Arial';
+            acCtx.fillText('ε(t)', xSrc - 44, cySrc + 5);
+
+            // Resistor R
+            acCtx.strokeStyle = '#1f4e78'; acCtx.lineWidth = 2.5;
+            acCtx.beginPath(); acCtx.moveTo(115, yTop);
+            for (let i = 0; i < 6; i++) {
+                acCtx.lineTo(115 + i * 10 + 2.5, yTop - 8);
+                acCtx.lineTo(115 + i * 10 + 7.5, yTop + 8);
+                acCtx.lineTo(115 + (i + 1) * 10, yTop);
+            }
+            acCtx.stroke();
+            acCtx.fillStyle = '#111'; acCtx.font = 'bold 13px Arial';
+            acCtx.fillText(`R=${acParams.R}Ω`, 115, yTop - 14);
+
+            // Capacitor C
+            acCtx.strokeStyle = '#111'; acCtx.lineWidth = 3;
+            acCtx.beginPath();
+            acCtx.moveTo(xNode - 15, 118); acCtx.lineTo(xNode + 15, 118);
+            acCtx.moveTo(xNode - 15, 138); acCtx.lineTo(xNode + 15, 138);
+            acCtx.stroke();
+            acCtx.fillText(`${(acParams.C * 1e6).toFixed(1)}µF`, xNode - 58, 133);
+
+            // Inductor L (espiras)
+            acCtx.strokeStyle = '#1f4e78'; acCtx.lineWidth = 2.5;
+            for (let k = 0; k < 4; k++) {
+                acCtx.beginPath();
+                acCtx.arc(xInd, 109 + k * 14, 7, -Math.PI / 2, Math.PI / 2, false);
+                acCtx.stroke();
+            }
+            acCtx.fillStyle = '#111';
+            acCtx.fillText(`${(acParams.L * 1e3).toFixed(0)}mH`, xInd + 12, 134);
+
+            // Nodos A y B
+            acCtx.fillStyle = '#c0392b';
+            acCtx.beginPath(); acCtx.arc(xNode, yTop, 4, 0, Math.PI * 2); acCtx.fill();
+            acCtx.beginPath(); acCtx.arc(xNode, yBot, 4, 0, Math.PI * 2); acCtx.fill();
+            acCtx.fillText('A', xNode - 4, yTop - 10);
+            acCtx.fillText('B', xNode - 4, yBot + 17);
+
+            // --- PANEL SUPERIOR DERECHO: CURVA DE RESPUESTA I₀(ω) ---
+            const gx = 415, gy = 42, gw = 340, gh = 155;
+            acCtx.fillStyle = '#1a5276'; acCtx.font = 'bold 14px Segoe UI, Arial';
+            acCtx.fillText('2. Amplitud de Corriente I₀(ω) vs Frecuencia', gx, 24);
+
+            acCtx.strokeStyle = '#bdc3c7'; acCtx.lineWidth = 1.5;
+            acCtx.strokeRect(gx, gy, gw, gh);
+
+            const wMaxPlot = 20000;
+            const ImaxLimit = acParams.E0 / acParams.R;
+
+            // Línea de referencia I = E0/R
+            acCtx.setLineDash([4, 4]);
+            acCtx.strokeStyle = '#7f8c8d';
+            acCtx.beginPath(); acCtx.moveTo(gx, gy + 18); acCtx.lineTo(gx + gw, gy + 18); acCtx.stroke();
+            acCtx.setLineDash([]);
+            acCtx.fillStyle = '#555'; acCtx.font = '11px Arial';
+            acCtx.fillText('ε₀/R', gx + 4, gy + 14);
+
+            // Curva I0(w)
+            acCtx.strokeStyle = '#2980b9'; acCtx.lineWidth = 2.5;
+            acCtx.beginPath();
+            for (let px = 0; px <= gw; px += 2) {
+                const wSample = 50 + (px / gw) * (wMaxPlot - 50);
+                const resS = solveAcAtW(wSample, acParams.R, acParams.C, acParams.L, acParams.E0);
+                const normI = Math.min(1, resS.I0 / ImaxLimit);
+                const py = gy + gh - normI * (gh - 18);
+                if (px === 0) acCtx.moveTo(gx + px, py);
+                else acCtx.lineTo(gx + px, py);
+            }
+            acCtx.stroke();
+
+            // Marcador de ω₀
+            if (s.w0 <= wMaxPlot) {
+                const xW0 = gx + (s.w0 / wMaxPlot) * gw;
+                acCtx.setLineDash([3, 3]); acCtx.strokeStyle = '#c0392b';
+                acCtx.beginPath(); acCtx.moveTo(xW0, gy); acCtx.lineTo(xW0, gy + gh); acCtx.stroke();
+                acCtx.setLineDash([]);
+                acCtx.fillStyle = '#c0392b'; acCtx.font = 'bold 11px Arial';
+                acCtx.fillText('ω₀ (I₀=0)', xW0 - 24, gy + gh + 14);
+            }
+
+            // Punto actual de operación
+            const curX = gx + (Math.min(acParams.w, wMaxPlot) / wMaxPlot) * gw;
+            const curY = gy + gh - Math.min(1, s.I0 / ImaxLimit) * (gh - 18);
+            acCtx.fillStyle = '#e67e22';
+            acCtx.beginPath(); acCtx.arc(curX, curY, 6, 0, Math.PI * 2); acCtx.fill();
+            acCtx.strokeStyle = '#111'; acCtx.lineWidth = 1.5; acCtx.stroke();
+
+            // --- PANEL INFERIOR IZQUIERDO: OSCILOSCOPIO TEMPORAL ---
+            const ox = 30, oy = 255, ow = 440, oh = 185;
+            acCtx.fillStyle = '#1a5276'; acCtx.font = 'bold 14px Segoe UI, Arial';
+            acCtx.fillText('3. Ondas Temporales: Tensión ε(t) y Corriente i(t)', ox, 240);
+
+            acCtx.fillStyle = '#1a252c';
+            acCtx.fillRect(ox, oy, ow, oh);
+
+            const midY = oy + oh / 2;
+            acCtx.strokeStyle = '#34495e'; acCtx.lineWidth = 1;
+            acCtx.beginPath(); acCtx.moveTo(ox, midY); acCtx.lineTo(ox + ow, midY); acCtx.stroke();
+
+            // Onda de Tensión ε(t) (Amarillo)
+            acCtx.strokeStyle = '#f1c40f'; acCtx.lineWidth = 2.5;
+            acCtx.beginPath();
+            for (let px = 0; px <= ow; px += 2) {
+                const theta = acTimePhase - (px / ow) * 4 * Math.PI;
+                const y = midY - Math.sin(theta) * (oh * 0.38);
+                if (px === 0) acCtx.moveTo(ox + px, y);
+                else acCtx.lineTo(ox + px, y);
+            }
+            acCtx.stroke();
+
+            // Onda de Corriente i(t) (Cian)
+            const iScale = s.isAnti ? 0 : Math.min(1, s.I0 / ImaxLimit);
+            acCtx.strokeStyle = '#00d2d3'; acCtx.lineWidth = 2.5;
+            acCtx.beginPath();
+            for (let px = 0; px <= ow; px += 2) {
+                const theta = acTimePhase - (px / ow) * 4 * Math.PI - s.phiRad;
+                const y = midY - iScale * Math.sin(theta) * (oh * 0.35);
+                if (px === 0) acCtx.moveTo(ox + px, y);
+                else acCtx.lineTo(ox + px, y);
+            }
+            acCtx.stroke();
+
+            // Leyenda osciloscopio
+            acCtx.fillStyle = '#f1c40f'; acCtx.font = 'bold 12px Arial';
+            acCtx.fillText('— ε(t) Fuente', ox + 12, oy + 18);
+            acCtx.fillStyle = '#00d2d3';
+            acCtx.fillText('— i(t) Corriente', ox + 115, oy + 18);
+
+            // --- PANEL INFERIOR DERECHO: DIAGRAMA FASORIAL ---
+            const pxCenter = 625, pyCenter = 348, rad = 75;
+            acCtx.fillStyle = '#1a5276'; acCtx.font = 'bold 14px Segoe UI, Arial';
+            acCtx.fillText('4. Diagrama Fasorial', 555, 240);
+
+            acCtx.strokeStyle = '#bdc3c7'; acCtx.lineWidth = 1.2;
+            acCtx.beginPath(); acCtx.arc(pxCenter, pyCenter, rad, 0, Math.PI * 2); acCtx.stroke();
+            acCtx.beginPath();
+            acCtx.moveTo(pxCenter - rad - 10, pyCenter); acCtx.lineTo(pxCenter + rad + 10, pyCenter);
+            acCtx.moveTo(pxCenter, pyCenter - rad - 10); acCtx.lineTo(pxCenter, pyCenter + rad + 10);
+            acCtx.stroke();
+
+            // Fasor Tensión (rotando con acTimePhase)
+            const angV = acTimePhase;
+            const vx = pxCenter + Math.cos(angV) * (rad - 6);
+            const vy = pyCenter - Math.sin(angV) * (rad - 6);
+            drawPhasor(acCtx, pxCenter, pyCenter, vx, vy, '#e67e22', 'ε̃');
+
+            // Fasor Corriente (desfasado -phiRad)
+            if (iScale > 0.02) {
+                const angI = acTimePhase - s.phiRad;
+                const lenI = Math.max(18, iScale * (rad - 12));
+                const ix = pxCenter + Math.cos(angI) * lenI;
+                const iy = pyCenter - Math.sin(angI) * lenI;
+                drawPhasor(acCtx, pxCenter, pyCenter, ix, iy, '#2980b9', 'Ĩ');
+            } else {
+                acCtx.fillStyle = '#c0392b'; acCtx.font = 'bold 12px Arial';
+                acCtx.fillText('Ĩ = 0', pxCenter + 8, pyCenter + 16);
+            }
+
+            requestAnimationFrame(drawAcScene);
+        }
+
+        function drawPhasor(ctx, x1, y1, x2, y2, color, label) {
+            ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+            const head = 9, angle = Math.atan2(y2 - y1, x2 - x1);
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+            ctx.stroke();
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText(label, x2 + 6 * Math.cos(angle), y2 + 6 * Math.sin(angle));
+        }
+
+        renderAcStep();
+        updateAcParams();
+        requestAnimationFrame(drawAcScene);
+    </script>
+</body>
+</html>
+"""
+
+    components.html(html_alterna, height=1180, scrolling=True)
